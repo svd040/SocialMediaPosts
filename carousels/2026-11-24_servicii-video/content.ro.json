@@ -1,0 +1,170 @@
+{
+ "brand": "hai-facem",
+ "lang": "ro",
+ "format": "4x5",
+ "title": "Servicii: Reels filmare + montaj",
+ "audience": "Branduri, agenții și experți care publică video în social media",
+ "goal": "Încredere + comentariu «+»",
+ "slides": [
+  {
+   "type": "cover",
+   "theme": "paper",
+   "bg_image": "assets/cover1.jpg",
+   "bg_focus": "50% 0%",
+   "decor": "none",
+   "thread": false,
+   "overlay": "linear-gradient(180deg, rgba(253,245,234,.94) 0%, rgba(253,245,234,.80) 34%, rgba(253,245,234,0) 58%)",
+   "kicker": "Reels · Filmare + montaj",
+   "kicker_icon": "clapperboard",
+   "kicker_fill": true,
+   "title": "Reels care se *privesc* până la capăt",
+   "swipe_label": false
+  },
+  {
+   "type": "text",
+   "theme": "ink",
+   "kicker": "Greșeala nr. 1",
+   "title": "Vorbești *monoton* și cu termeni grei",
+   "text": "Omul dă scroll mai departe în câteva secunde. Fără emoție, video pierde, oricât de util ar fi.\n\nNoi facem să sune viu, simplu și pe înțelesul audienței țintă."
+  },
+  {
+   "type": "beforeafter",
+   "theme": "paper",
+   "kicker": "Montaj",
+   "title": "Din material brut — *video gata*",
+   "before": "assets/ba-inainte.jpg",
+   "after": "assets/ba-dupa.jpg",
+   "kicker_icon": "scissors",
+   "ratio": "207/427"
+  },
+  {
+   "type": "steps",
+   "theme": "cream",
+   "kicker": "Serviciul",
+   "title": "Ce *include*",
+   "items": [
+    {
+     "title": "Scenariu",
+     "text": "Pornim de la scopul video"
+    },
+    {
+     "title": "Filmare",
+     "text": "Reels, produs, evenimente"
+    },
+    {
+     "title": "Montaj",
+     "text": "Cele mai bune duble"
+    },
+    {
+     "title": "Subtitrări",
+     "text": "Dinamice, ușor de citit"
+    },
+    {
+     "title": "Animație",
+     "text": "Infografice și motion"
+    },
+    {
+     "title": "Sunet",
+     "text": "Efecte, muzică, voce"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "theme": "paper",
+   "kicker": "Cum lucrăm",
+   "title": "Filmăm noi sau *montăm* ce ai",
+   "marker": "icon",
+   "items": [
+    {
+     "icon": "video",
+     "title": "Filmăm noi",
+     "text": "Venim cu telefon sau cameră video, lumină și microfon."
+    },
+    {
+     "icon": "folder-open",
+     "title": "Montăm materialele tale",
+     "text": "După referințele și dorințele tale."
+    },
+    {
+     "icon": "clock",
+     "title": "Video gata în 1–2 zile",
+     "text": "Pornim de la minim 5 video."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "theme": "sage",
+   "kicker": "Scenariu",
+   "title": "Nu știi *ce să spui* în cadru?",
+   "text": "Pornim de la scop. Apoi analizăm nișa ta, întrebările și durerile clienților — din asta iese scenariul și formatul.\n\nLa filmare ne adaptăm stilului tău, ca să te simți comod."
+  },
+  {
+   "type": "list",
+   "theme": "cream",
+   "kicker": "Pentru cine",
+   "title": "Pentru cine facem *filmare și montaj*",
+   "items": [
+    {
+     "title": "Branduri și agenții",
+     "text": "Care au nevoie de conținut zilnic"
+    },
+    {
+     "title": "Experți",
+     "text": "Care filmează «talking head» sau alt format și vor montaj cu animație"
+    },
+    {
+     "title": "Orice afacere",
+     "text": "Care își arată produsul sau serviciul în social media"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "theme": "ink",
+   "kicker": "Rezultate",
+   "title": "Cifre reale de la *clienții noștri*",
+   "marker": "icon",
+   "items": [
+    {
+     "icon": "play",
+     "title": "2,1M vizualizări",
+     "text": "Dermatolog · zeci de consultații din TikTok"
+    },
+    {
+     "icon": "play",
+     "title": "1,8M vizualizări",
+     "text": "Psihoterapeut · zeci de clienți noi"
+    },
+    {
+     "icon": "flame",
+     "title": "692k pe un singur video",
+     "text": "Pentru brandul AXE"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "theme": "accent",
+   "title": "Ai nevoie de Reels sau ai multe video *de montat*?",
+   "text": "Scrie «+» în comentarii — îți scriem noi.\n\nAi o idee a ta? Hai s-o discutăm și s-o facem.",
+   "button": "Scrie «+»",
+   "button_icon": "arrow-down",
+   "tagline": false,
+   "text_width": 900,
+   "align": "middle"
+  }
+ ],
+ "caption": "Filmezi video, dar nu le privește nimeni? Sau ai o mulțime de video care trebuie montate?\n\nFacem Reels de la scenariu la montaj: filmare, subtitrări, animație, sunet și muzică. Putem filma noi sau montăm materialele tale. Video gata în 1–2 zile.\n\n📈 Rezultatele clienților: 2,1M și 1,8M vizualizări, zeci de consultații și clienți noi. Mai multe — în Highlights «Cases».\n\n💬 Scrie «+» în comentarii și îți scriem noi. Ai o idee a ta? Hai s-o discutăm.",
+ "hashtags": [
+  "#reels",
+  "#montajvideo",
+  "#videomarketing",
+  "#continutvideo",
+  "#smmmoldova",
+  "#chisinau",
+  "#haifacem"
+ ],
+ "thread_end": "flat"
+}

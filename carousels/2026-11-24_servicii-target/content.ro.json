@@ -1,0 +1,146 @@
+{
+ "brand": "hai-facem",
+ "lang": "ro",
+ "format": "4x5",
+ "title": "Servicii: target Meta Ads",
+ "audience": "Antreprenori și branduri din Moldova/România care vor clienți din reclamă în Meta",
+ "goal": "Încredere + comentariu «+»",
+ "slides": [
+  {
+   "type": "cover",
+   "theme": "ink",
+   "bg_image": "assets/foto-1-cover.png",
+   "decor": "none",
+   "align": "bottom",
+   "kicker": "Target · Meta Ads",
+   "kicker_icon": "target",
+   "kicker_fill": true,
+   "title": "Reclamă care aduce *clienți*",
+   "text": "Nu doar like-uri. Uite ce facem, cum lucrăm și ce rezultate avem."
+  },
+  {
+   "type": "stat",
+   "theme": "ink",
+   "kicker": "Experiență",
+   "value": "500k$+",
+   "title": "buget de reclamă gestionat",
+   "text": "Din 2021 · 10+ proiecte · 8 țări.\nAm rulat campanii pentru AXE, TRESemmé, Signal, Dr. Beckmann.",
+   "bars": [
+    22,
+    34,
+    50,
+    70,
+    100
+   ]
+  },
+  {
+   "type": "list",
+   "theme": "paper",
+   "kicker": "Problema",
+   "title": "De ce reclama *nu aduce* clienți?",
+   "text": "Rar e vina bugetului. De obicei e asta:",
+   "marker": "cross",
+   "items": [
+    {
+     "title": "Prea puține creative",
+     "text": "Algoritmul nu are din ce alege."
+    },
+    {
+     "title": "Creative slabe",
+     "text": "Nu opresc scroll-ul."
+    },
+    {
+     "title": "Text care nu vinde",
+     "text": "Omul vede reclama, dar nu știe de ce să-ți scrie."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "theme": "cream",
+   "kicker": "Serviciul",
+   "title": "Ce poate *include*",
+   "items": [
+    {
+     "title": "Audit",
+     "text": "Ce merge și ce nu"
+    },
+    {
+     "title": "Strategie și pâlnie",
+     "text": "De la reclamă la client"
+    },
+    {
+     "title": "Pixel + CAPI",
+     "text": "Algoritmul vede vânzările"
+    },
+    {
+     "title": "Creative",
+     "text": "Video, statice, motion"
+    },
+    {
+     "title": "Lansare și optimizare",
+     "text": "Teste și scalare"
+    },
+    {
+     "title": "Rapoarte",
+     "text": "La 2 săptămâni sau lunar"
+    }
+   ]
+  },
+  {
+   "type": "stat",
+   "theme": "paper",
+   "kicker": "Caz · BamBasket",
+   "value": "108",
+   "title": "clienți noi într-o lună. Planul era 90.",
+   "text": "Academie de baschet. Cost per client: 30–40$. 300+ clienți au rămas 3+ luni.",
+   "bars": [
+    38,
+    52,
+    66,
+    83,
+    100
+   ]
+  },
+  {
+   "type": "stat",
+   "theme": "sage",
+   "kicker": "Buget",
+   "value": "300$",
+   "title": "buget de start pe lună în Moldova",
+   "text": "Depinde de nișă. Exemplu: o clinică — 300$ → 8 vânzări în 2 luni.",
+   "align": "middle"
+  },
+  {
+   "type": "text",
+   "theme": "cream",
+   "kicker": "Cum lucrăm",
+   "title": "Lucrăm *în echipă*",
+   "text": "Noi aducem trafic și testăm. Tu verifici calitatea lead-urilor și ne dai feedback.\n\nAșa se fac cifrele bune.",
+   "note_label": "Sincer",
+   "note_icon": "handshake",
+   "note": "Promitem să facem exact ce am stabilit. Nu promitem bani care curg singuri."
+  },
+  {
+   "type": "cta",
+   "theme": "ink",
+   "title": "Vrei *clienți* din reclamă?",
+   "text": "Scrie «+» în comentarii — îți scriem noi în direct.",
+   "button": "Scrie «+»",
+   "actions": [
+    "save",
+    "share"
+   ]
+  }
+ ],
+ "caption": "Dai bani pe reclamă, dar clienții nu vin?\n\nDin 2021 lucrăm cu Meta Ads: 10+ proiecte, 8 țări, peste 500.000$ buget gestionat. În carusel — ce poate include serviciul, cum lucrăm și ce rezultate am avut.\n\n💬 Scrie «+» în comentarii și îți scriem în direct.\n📌 Salvează postarea, ca s-o ai la îndemână.",
+ "hashtags": [
+  "#metaads",
+  "#targetare",
+  "#reclamefacebook",
+  "#reclameinstagram",
+  "#marketingmoldova",
+  "#chisinau",
+  "#haifacem"
+ ]
+}

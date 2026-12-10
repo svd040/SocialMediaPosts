@@ -1,0 +1,156 @@
+{
+ "brand": "hai-facem",
+ "lang": "ro",
+ "format": "4x5",
+ "title": "Video fără tine în cadru",
+ "audience": "Antreprenori și experți care nu vor să apară în cadru, dar au nevoie de video",
+ "goal": "Încredere + comentariu «+»",
+ "thread_end": "flat",
+ "_video_sources": {
+  "assets/video/doctorchat_v2.mp4": "D:\\#ТАРГЕт\\AIMontagneur\\output\\doctorchat\\doctorchat_v2.mp4",
+  "assets/video/nasul_tau_e_normal.mp4": "D:\\#ТАРГЕт\\AIMontagneur\\output\\nasul_normal\\nasul_tau_e_normal.mp4",
+  "assets/video/un_singur_punct.mp4": "D:\\#ТАРГЕт\\AIMontagneur\\output\\punct15\\un_singur_punct.mp4",
+  "assets/video/iepurele_si_vulpea.mp4": "D:\\#ТАРГЕт\\AIMontagneur\\output\\iepurele_si_vulpea\\iepurele_si_vulpea.mp4",
+  "assets/video/grafica_si_tipografie.mp4": "D:\\#ТАРГЕт\\AIMontagneur\\output\\grafica_si_tipografie\\grafica_si_tipografie.mp4",
+  "assets/video/hai_facem_demo_4x5.mp4": "D:\\#ТАРГЕт\\AIMontagneur\\output\\hai-facem-demo\\HaiFacem_video-fara-tine_4x5.mp4"
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "theme": "paper",
+   "kicker": "Nu vrei să apari în cadru?",
+   "kicker_icon": "video-off",
+   "title": "Facem video *fără tine*",
+   "image": "assets/cover-fan.png",
+   "image_fit": "contain",
+   "text": "Din materialele tale sau animație de la zero."
+  },
+  {
+   "type": "video",
+   "full": true,
+   "thread": false,
+   "video": "assets/video/hai_facem_demo_4x5.mp4",
+   "poster_t": 1.5,
+   "_note": "демо-мультик Hai Facem (лайн-бойл, голос Джозефа), 20 с, на весь слайд"
+  },
+  {
+   "type": "text",
+   "theme": "ink",
+   "kicker": "Problema",
+   "title": "Camera te *blochează*?",
+   "text": "Mulți antreprenori amână video luni întregi. Nu le place să vorbească în cameră.\n\nDar clienții vor să vadă produsul în mișcare. Vestea bună: poți avea video fără să apari."
+  },
+  {
+   "type": "list",
+   "theme": "paper",
+   "kicker": "Două variante",
+   "title": "Alegi cum *facem video*",
+   "marker": "icon",
+   "items": [
+    {
+     "icon": "images",
+     "title": "Din materialele tale",
+     "text": "Poze, video, capturi de pe site, logo — le transformăm într-un video cu animație, text și sunet."
+    },
+    {
+     "icon": "pen-tool",
+     "title": "Animație de la zero",
+     "text": "Personaje, scheme, motion design — desenăm totul despre produsul sau serviciul tău."
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "theme": "cream",
+   "kicker": "Varianta 1",
+   "kicker_icon": "images",
+   "title": "Din materialele *clientului*",
+   "text": "Video de prezentare pentru Doctor Chat — din ecrane de pe site și poze cu medicii.",
+   "video": "assets/video/doctorchat_v2.mp4",
+   "poster_t": 9.9,
+   "side": true,
+   "hint": "Cu sunet"
+  },
+  {
+   "type": "video",
+   "theme": "paper",
+   "kicker": "Varianta 2",
+   "kicker_icon": "pen-tool",
+   "title": "Animație *de la zero*",
+   "text": "Clip pentru un dermatolog: scenariu, ilustrații, voce. Medicul nu apare în cadru.",
+   "video": "assets/video/nasul_tau_e_normal.mp4",
+   "poster_t": 2.3,
+   "side": true,
+   "hint": "Cu sunet"
+  },
+  {
+   "type": "video",
+   "theme": "ink",
+   "kicker": "Stiluri",
+   "title": "Orice stil — *pentru brandul tău*",
+   "duration": 15,
+   "videos": [
+    {
+     "src": "assets/video/iepurele_si_vulpea.mp4",
+     "label": "Poveste animată",
+     "poster_t": 3.6
+    },
+    {
+     "src": "assets/video/un_singur_punct.mp4",
+     "label": "Motion design",
+     "poster_t": 5.2
+    },
+    {
+     "src": "assets/video/grafica_si_tipografie.mp4",
+     "label": "Grafică",
+     "poster_t": 3.1
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "theme": "cream",
+   "kicker": "Cum lucrăm",
+   "title": "De la idee la *video gata*",
+   "items": [
+    {
+     "title": "Ne spui ideea",
+     "text": "Sau ne trimiți pozele și video"
+    },
+    {
+     "title": "Scriem scenariul",
+     "text": "Scurt, clar, pe limba clientului"
+    },
+    {
+     "title": "Aprobi stilul",
+     "text": "Îți arătăm 2–3 variante"
+    },
+    {
+     "title": "Facem video",
+     "text": "Animație, text, voce, sunet"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "theme": "accent",
+   "align": "middle",
+   "title": "Vrei video fără să apari în cadru?",
+   "text": "Scrie «+» în comentarii — îți scriem noi.\n\nAi deja o idee? Hai s-o discutăm și s-o facem.",
+   "text_width": 900,
+   "button": "Scrie «+»",
+   "button_icon": "arrow-down",
+   "tagline": false
+  }
+ ],
+ "caption": "Nu vrei să apari în cadru? Nu e nevoie.\n\nFacem video din materialele tale — poze, video, capturi de pe site — sau animație de la zero despre produsul ori serviciul tău. În carusel ai exemple reale: video de prezentare pentru Doctor Chat, clip animat pentru un dermatolog și alte stiluri.\n\n💬 Scrie «+» în comentarii și îți scriem noi. Ai deja o idee? Hai s-o discutăm.",
+ "hashtags": [
+  "#videomarketing",
+  "#animatie",
+  "#motiondesign",
+  "#continutvideo",
+  "#smmmoldova",
+  "#chisinau",
+  "#haifacem"
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "brand": "hai-facem",
+ "lang": "ro",
+ "format": "4x5",
+ "title": "5 greșeli Meta Ads",
+ "audience": "Antreprenori mici din Moldova/România care își fac singuri reclamele în Meta",
+ "goal": "Salvări + mesaje «AUDIT» în direct",
+ "slides": [
+  {
+   "type": "cover",
+   "theme": "paper",
+   "kicker": "Meta Ads",
+   "kicker_icon": "megaphone",
+   "title": "5 greșeli care îți *ard bugetul* la reclame",
+   "text": "Verifică-ți contul în 2 minute. Probabil faci cel puțin una.",
+   "graphic": "growth"
+  },
+  {
+   "type": "text",
+   "theme": "ink",
+   "kicker": "Problema",
+   "title": "Reclama nu e *scumpă*.\nE *prost setată*.",
+   "text": "Meta îți dă exact ce îi ceri. Dacă ceri greșit — plătești pentru clicuri, nu pentru clienți.\n\nIată unde se scurg banii cel mai des."
+  },
+  {
+   "type": "number",
+   "theme": "paper",
+   "number": "01",
+   "icon": "mouse-pointer-click",
+   "title": "Optimizezi pe *clicuri*, nu pe vânzări",
+   "text": "Obiectivul «Trafic» aduce oameni care dau clic. Nu oameni care cumpără.",
+   "tip": "Alege obiectivul «Vânzări» sau «Lead-uri». Optimizează pe acțiunea care îți aduce bani."
+  },
+  {
+   "type": "number",
+   "theme": "cream",
+   "number": "02",
+   "icon": "scan-eye",
+   "title": "Pixelul nu vede *nimic*",
+   "text": "Fără Pixel și Conversions API, algoritmul nu știe cine a cumpărat. Deci nu știe pe cine să caute.",
+   "tip": "Instalează Pixel + CAPI și verifică evenimentele în Events Manager."
+  },
+  {
+   "type": "number",
+   "theme": "paper",
+   "number": "03",
+   "icon": "users",
+   "title": "Audiența e *prea îngustă*",
+   "text": "10 interese, vârsta 27–29, doar Chișinău. Algoritmul se sufocă, iar costul crește.",
+   "tip": "Lasă audiența largă. Azi creativul face targetarea."
+  },
+  {
+   "type": "number",
+   "theme": "cream",
+   "number": "04",
+   "icon": "image",
+   "title": "Un singur creativ *pe lună*",
+   "text": "Oamenii văd aceeași reclamă de 5 ori și nu mai reacționează. Costul pe rezultat crește.",
+   "tip": "Testează 3–5 creative deodată. Schimbă-le la 2–3 săptămâni."
+  },
+  {
+   "type": "number",
+   "theme": "paper",
+   "number": "05",
+   "icon": "timer",
+   "title": "Oprești reclama *după 2 zile*",
+   "text": "Primele zile sunt faza de învățare. Rezultatele sar — e normal.",
+   "tip": "Dă-i 5–7 zile și cam 50 de conversii până judeci. Nu modifica nimic între timp."
+  },
+  {
+   "type": "list",
+   "theme": "sage",
+   "kicker": "Salvează",
+   "kicker_icon": "bookmark",
+   "kicker_fill": true,
+   "title": "Checklist *înainte* de lansare",
+   "lined": true,
+   "items": [
+    {
+     "title": "Obiectiv: vânzări sau lead-uri"
+    },
+    {
+     "title": "Pixel + CAPI funcționează"
+    },
+    {
+     "title": "Audiență largă"
+    },
+    {
+     "title": "3–5 creative în test"
+    },
+    {
+     "title": "7 zile fără modificări"
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "theme": "ink",
+   "title": "Vrei să știi unde *pierzi bani*?",
+   "text": "Scrie «AUDIT» în direct — îți spunem ce să repari primul.",
+   "button": "Scrie «AUDIT»",
+   "actions": [
+    "save",
+    "share"
+   ]
+  }
+ ],
+ "caption": "Reclamele merg, dar clienți nu prea? 👀\n\nDe cele mai multe ori nu e vina platformei. E setarea. Am adunat 5 greșeli care ard bugetul în Meta Ads — și ce să faci în loc.\n\n📌 Salvează postarea și verifică-ți contul înainte de următoarea lansare.\n💬 Scrie «AUDIT» în direct și îți spunem ce să repari primul.",
+ "hashtags": [
+  "#metaads",
+  "#reclamefacebook",
+  "#reclameinstagram",
+  "#marketingdigital",
+  "#smmmoldova",
+  "#antreprenori",
+  "#chisinau",
+  "#haifacem"
+ ]
+}
