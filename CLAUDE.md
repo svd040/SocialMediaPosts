@@ -56,9 +56,10 @@ video/ГГГГ-ММ-ДД_тема/    ← ролики Hai Facem: готовые
 
 ## Как запускать (облачная сессия + GitHub)
 1. **Подключить репозиторий:** `add_repo` (owner `svd040`, repo `SocialMediaPosts`, доступ `push`) →
-   `git clone --depth 1 https://github.com/svd040/socialmediaposts /home/claude/socialmediaposts` (таймаут ≈10 мин,
-   в репозитории ~200 МБ видео). Нет доступа — сказать Джосефу: приложению Claude на GitHub разрешают репозитории
+   `git clone --depth 1 https://github.com/svd040/SocialMediaPosts /home/claude/socialmediaposts` (таймаут ≈10 мин,
+   в репозитории ~150 МБ видео). Нет доступа — сказать Джосефу: приложению Claude на GitHub разрешают репозитории
    отдельно (Settings → Applications → Installed GitHub Apps → Claude → Repository access).
+   **Репозиторий публичный** (решение Джосефа 10.12): не класть пароли, токены, личные данные клиентов и их аудиторий.
 2. **Зависимости:** `pip install --break-system-packages jinja2 playwright pillow`; браузер — системный Chrome
    (build.py ищет сам) или `python -m playwright install chromium`; для видео-слайдов — ffmpeg.
 3. **Собрать:** `cd /home/claude/socialmediaposts && python toolkit/build.py carousels/<папка>`.
@@ -117,5 +118,5 @@ video/ГГГГ-ММ-ДД_тема/    ← ролики Hai Facem: готовые
 (Doctor Chat v2 — из материалов клиента; «Nasul tău e normal» и «Un singur punct» — дерматолог, анимация с нуля;
 «Iepurele și vulpea»; «Grafică și tipografie»; демо Hai Facem 4:5) и `video/2026-12-01_hai-facem-demo/`
 (демо «Video fără tine» 9:16 и 4:5, одобрено 01.12: «Кайф, очень круто вышло»).
-Оригиналы — в выводе набора AIMontagneur (`svd040/aimontagneur`, папка `output/` на компьютере).
+Оригиналы — в выводе набора AIMontagneur (`svd040/aimontagneur`; файлы роликов — на Google Диске, папка `AIMontagneur/output/`).
 Формат видео-слайда — `toolkit/docs/МАКЕТЫ.md` → «Видео-слайды».
