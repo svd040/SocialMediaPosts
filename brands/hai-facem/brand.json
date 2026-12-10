@@ -1,0 +1,49 @@
+{
+  "name": "Hai Facem",
+  "slug": "hai-facem",
+  "handle": "",
+  "_handle_note": "Хэндл не задан — на слайдах не выводится. Вписать настоящий, когда Джосеф его даст.",
+  "colors": {
+    "ink": "#0F2D1F",
+    "sage": "#A3BF6F",
+    "accent": "#FF8234",
+    "cream": "#FAE6D8",
+    "paper": "#FDF5EA",
+    "white": "#FFFFFF"
+  },
+  "fonts": {
+    "head": "Montserrat",
+    "body": "Montserrat",
+    "script": "Caveat"
+  },
+  "logo": {
+    "color": "logo/logo-color.png",
+    "white": "logo/logo-white.png",
+    "ink": "logo/logo-ink.png",
+    "mark_color": "logo/mark-color.png",
+    "mark_white": "logo/mark-white.png"
+  },
+  "text": {
+    "ro": {
+      "tagline": "De la idee la rezultate.",
+      "swipe": "Glisează",
+      "save": "Salvează",
+      "share": "Trimite",
+      "comment": "Comentează",
+      "follow": "Urmărește"
+    },
+    "ru": {
+      "tagline": "От идеи к результату.",
+      "swipe": "Листай",
+      "save": "Сохрани",
+      "share": "Отправь",
+      "comment": "Напиши",
+      "follow": "Подпишись"
+    }
+  },
+  "defaults": {
+    "format": "4x5",
+    "thread": true,
+    "blobs": true
+  }
+}

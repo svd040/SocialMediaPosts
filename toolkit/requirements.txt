@@ -1,0 +1,5 @@
+jinja2>=3.1
+pillow>=10
+playwright>=1.40
+# + браузер: установленный Google Chrome/Edge или `python -m playwright install chromium`
+# + ffmpeg/ffprobe — для видео-слайдов (MP4)

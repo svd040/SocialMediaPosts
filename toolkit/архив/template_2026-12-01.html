@@ -1,0 +1,559 @@
+{#
+  ════════════════════════════════════════════════════════════════════
+  HTML-ШАБЛОН КАРУСЕЛИ  (движок)
+  ────────────────────────────────────────────────────────────────────
+  Это заготовка: дизайн-система и макеты слайдов. Контента здесь нет.
+  Тексты берутся из content.<язык>.json, бренд — из brands/<бренд>/brand.json.
+  Собирает всё вместе toolkit/build.py  →  carousel.<язык>.html + PNG.
+  Руками этот файл заполнять не нужно.
+  Шаблонизатор: Jinja2.  Холст: 1080×1350 (4:5) или 1080×1440 (3:4).
+  ════════════════════════════════════════════════════════════════════
+#}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} — {{ brand.name }}</title>
+<style>
+{{ fonts_css }}
+
+:root{
+  --ink:{{ c.ink }}; --sage:{{ c.sage }}; --accent:{{ c.accent }};
+  --cream:{{ c.cream }}; --paper:{{ c.paper }}; --white:{{ c.white }};
+  --f-head:'{{ brand.fonts.head }}', 'Montserrat', sans-serif;
+  --f-body:'{{ brand.fonts.body }}', 'Montserrat', sans-serif;
+  --f-script:'{{ brand.fonts.script }}', cursive;
+  --W:{{ W }}px; --H:{{ H }}px;
+  --pad:88px; --top:208px; --bottom:{{ bottom_safe }}px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#E7E2DB}
+
+/* ───────── СЛАЙД ───────── */
+.slide{
+  --k:1;                                   /* общий коэф. размера текста (автоподгонка) */
+  width:var(--W); height:var(--H); position:relative; overflow:hidden;
+  font-family:var(--f-body); -webkit-font-smoothing:antialiased;
+  font-feature-settings:"lnum" 1;
+}
+/* темы */
+.t-paper {--bg:var(--paper); background:var(--paper); color:var(--ink);  --em:var(--accent); --muted:rgba(15,45,31,.72); --line:rgba(15,45,31,.14); --card:var(--cream); --card-ink:var(--ink); --thread:var(--sage); --btn:var(--sage); --btn-ink:var(--white); --tile:var(--cream); --tile-ink:var(--ink); --mark:var(--accent);}
+.t-cream {--bg:var(--cream); background:var(--cream); color:var(--ink);  --em:var(--accent); --muted:rgba(15,45,31,.74); --line:rgba(15,45,31,.16); --card:var(--paper); --card-ink:var(--ink); --thread:var(--sage); --btn:var(--sage); --btn-ink:var(--white); --tile:var(--paper); --tile-ink:var(--ink); --mark:var(--accent);}
+.t-ink   {--bg:var(--ink); background:var(--ink);   color:var(--paper);--em:var(--accent); --muted:rgba(253,245,234,.74); --line:rgba(253,245,234,.16); --card:rgba(253,245,234,.08); --card-ink:var(--paper); --thread:var(--sage); --btn:var(--accent); --btn-ink:var(--white); --tile:rgba(163,191,111,.16); --tile-ink:var(--sage); --mark:var(--accent);}
+.t-sage  {--bg:var(--sage); background:var(--sage);  color:var(--ink);  --em:var(--paper); --muted:rgba(15,45,31,.78); --line:rgba(15,45,31,.18); --card:var(--paper); --card-ink:var(--ink); --thread:var(--paper); --btn:var(--ink); --btn-ink:var(--paper); --tile:var(--paper); --tile-ink:var(--ink); --mark:var(--ink);}
+.t-accent{--bg:var(--accent); background:var(--accent);color:var(--ink);  --em:var(--paper); --muted:rgba(15,45,31,.8);  --line:rgba(15,45,31,.2);  --card:var(--paper); --card-ink:var(--ink); --thread:var(--paper); --btn:var(--ink); --btn-ink:var(--paper); --tile:var(--paper); --tile-ink:var(--ink); --mark:var(--ink);}
+
+/* слои */
+.decor{position:absolute; inset:0; z-index:1; pointer-events:none}
+.content{
+  position:absolute; z-index:3; left:var(--pad); right:var(--pad);
+  top:var(--top); bottom:var(--bottom);
+  display:flex; flex-direction:column; align-items:flex-start;
+}
+.content.center{align-items:center; text-align:center; justify-content:center}
+.content.middle{justify-content:center}
+.content.bottom{justify-content:flex-end}
+.chrome{position:absolute; inset:0; z-index:5; pointer-events:none}
+
+/* фон-фото */
+.bgimg{position:absolute; inset:0; z-index:0}
+.bgimg img{width:100%; height:100%; object-fit:cover; display:block}
+.bgimg .ov{position:absolute; inset:0}
+
+/* ───────── ШАПКА / ПОДВАЛ ───────── */
+.progress{position:absolute; top:40px; left:var(--pad); right:var(--pad); display:flex; gap:10px}
+.progress i{flex:1; height:6px; border-radius:3px; background:currentColor; opacity:.16}
+.progress i.done{opacity:.6}
+.progress i.now{opacity:1; background:var(--mark)}
+.head{position:absolute; top:76px; left:var(--pad); right:var(--pad); height:64px; display:flex; align-items:center; justify-content:space-between}
+.head .logo{height:58px; width:auto; display:block}
+.head .handle{font-weight:600; font-size:26px; letter-spacing:.01em; opacity:.62}
+.swipe{position:absolute; right:var(--pad); bottom:68px; display:flex; align-items:center; gap:22px}
+.swipe .lbl{font-weight:700; font-size:26px; letter-spacing:.14em; text-transform:uppercase; background:var(--bg); padding:12px 20px; border-radius:999px}
+.swipe .btn{width:104px; height:104px; border-radius:50%; background:var(--btn); color:var(--btn-ink); display:grid; place-items:center; box-shadow:0 10px 30px rgba(15,45,31,.16)}
+.swipe .btn svg{width:48px; height:48px; stroke-width:2.4}
+
+/* ───────── ТИПОГРАФИКА ───────── */
+.kicker{display:inline-flex; align-items:center; gap:14px; font-weight:700; font-size:calc(25px*var(--k)); letter-spacing:.12em; text-transform:uppercase; padding:14px 28px; border-radius:999px; border:3px solid currentColor; margin-bottom:calc(40px*var(--k)); line-height:1}
+.kicker.fill{background:var(--accent); border-color:var(--accent); color:var(--white)}
+.t-accent .kicker.fill,.t-sage .kicker.fill{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.kicker svg{width:30px; height:30px; stroke-width:2.4}
+
+.h{font-family:var(--f-head); font-weight:700; letter-spacing:-0.025em; line-height:1.1; overflow-wrap:break-word; hyphens:manual}
+.h-xl{font-size:calc(124px*var(--k)*var(--kt,1)); line-height:1.08}
+.h-l {font-size:calc(88px*var(--k)*var(--kt,1))}
+.h-m {font-size:calc(72px*var(--k)*var(--kt,1)); line-height:1.12}
+.h-s {font-size:calc(50px*var(--k)*var(--kt,1)); line-height:1.12}
+.h em,.lead em,.body em,.tt em,.txt em{font-style:normal; color:var(--em)}
+.t-sage em,.t-accent em{color:var(--ink)!important; text-decoration:underline; text-decoration-color:var(--paper); text-decoration-thickness:.14em; text-underline-offset:.14em; text-decoration-skip-ink:none}
+html[lang=ro] .h{line-height:1.16}
+html[lang=ro] .h-xl{line-height:1.14}
+.hl{background:linear-gradient(transparent 58%, rgba(255,130,52,.38) 58%, rgba(255,130,52,.38) 92%, transparent 92%); padding:0 .06em}
+.t-ink .hl{background:linear-gradient(transparent 58%, rgba(255,130,52,.55) 58%, rgba(255,130,52,.55) 92%, transparent 92%)}
+.t-sage .hl,.t-accent .hl{background:linear-gradient(transparent 58%, rgba(253,245,234,.6) 58%, rgba(253,245,234,.6) 92%, transparent 92%)}
+.scr{font-family:var(--f-script); font-weight:600; letter-spacing:0; font-size:1.12em; color:var(--em)}
+
+.lead{font-weight:500; font-size:calc(42px*var(--k)); line-height:1.34; color:var(--muted); margin-top:calc(34px*var(--k)); max-width:880px}
+.body{font-weight:500; font-size:calc(39px*var(--k)); line-height:1.4; color:var(--muted); margin-top:calc(30px*var(--k)); max-width:900px}
+.body p+p{margin-top:calc(22px*var(--k))}
+.body b,.lead b{color:currentColor; font-weight:700; color:var(--card-ink)}
+.t-ink .body b,.t-ink .lead b{color:var(--paper)}
+
+/* ───────── КОМПОНЕНТЫ ───────── */
+.tile{width:calc(168px*var(--k)); height:calc(168px*var(--k)); border-radius:calc(38px*var(--k)); background:var(--tile); color:var(--tile-ink); display:grid; place-items:center; flex:none}
+.tile svg{width:52%; height:52%; stroke-width:2}
+.bignum{font-family:var(--f-head); font-weight:700; font-size:calc(230px*var(--k)); line-height:.82; letter-spacing:-0.05em; color:var(--em)}
+.t-paper .bignum,.t-cream .bignum{color:var(--accent)}
+.toprow{display:flex; width:100%; justify-content:space-between; align-items:flex-start; margin-bottom:calc(46px*var(--k))}
+
+.card{width:100%; background:var(--card); color:var(--card-ink); border-radius:calc(40px*var(--k)); padding:calc(40px*var(--k)) calc(46px*var(--k))}
+.card .lbl{display:flex; align-items:center; gap:14px; font-weight:700; font-size:calc(27px*var(--k)); letter-spacing:.12em; text-transform:uppercase; margin-bottom:calc(16px*var(--k))}
+.card .lbl svg{width:34px; height:34px; stroke-width:2.6}
+.card .txt{font-weight:500; font-size:calc(37px*var(--k)); line-height:1.38}
+.card .txt b{font-weight:700}
+.tip{margin-top:auto}
+.gap{flex:none; height:calc(44px*var(--k))}
+.tip .lbl{color:var(--accent)}
+.t-sage .tip .lbl,.t-accent .tip .lbl{color:var(--ink)}
+.tip.pad-top{margin-top:calc(44px*var(--k))}
+
+/* список */
+.list{width:100%; margin-top:calc(56px*var(--k)); display:flex; flex-direction:column; gap:calc(30px*var(--k))}
+.li{display:flex; gap:calc(28px*var(--k)); align-items:flex-start}
+.mk{flex:none; width:calc(64px*var(--k)); height:calc(64px*var(--k)); border-radius:50%; display:grid; place-items:center; margin-top:calc(2px*var(--k))}
+.mk svg{width:58%; height:58%; stroke-width:3}
+.mk.check{background:var(--sage); color:var(--ink)}
+.t-sage .mk.check{background:var(--paper)}
+.mk.cross{border:4px solid var(--accent); color:var(--accent)}
+.t-accent .mk.cross{border-color:var(--ink); color:var(--ink)}
+.mk.num{background:var(--ink); color:var(--paper); font-weight:700; font-size:calc(28px*var(--k))}
+.t-ink .mk.num{background:var(--accent); color:var(--white)}
+.mk.icon{background:var(--tile); color:var(--tile-ink); border-radius:calc(18px*var(--k))}
+.li .tt{font-weight:700; font-size:calc(42px*var(--k)); line-height:1.22}
+.li .ds{font-weight:500; font-size:calc(33px*var(--k)); line-height:1.38; color:var(--muted); margin-top:calc(6px*var(--k))}
+.list.big{gap:calc(44px*var(--k))}
+.list.big .tt{font-size:calc(50px*var(--k))}
+.list.big .ds{font-size:calc(36px*var(--k))}
+.list.big .mk{width:calc(80px*var(--k)); height:calc(80px*var(--k))}
+.list.lined .li{padding-bottom:calc(30px*var(--k)); border-bottom:2px solid var(--line)}
+.list.lined .li:last-child{border-bottom:0; padding-bottom:0}
+
+/* шаги */
+.steps{width:100%; margin-top:calc(46px*var(--k)); display:grid; grid-template-columns:1fr 1fr; gap:calc(22px*var(--k))}
+.steps.one{grid-template-columns:1fr}
+.step{background:var(--card); color:var(--card-ink); border-radius:calc(36px*var(--k)); padding:calc(40px*var(--k)) calc(38px*var(--k))}
+.step .n{font-weight:700; font-size:calc(30px*var(--k)); letter-spacing:.08em; color:var(--accent); margin-bottom:calc(14px*var(--k))}
+.step .tt{font-weight:700; font-size:calc(40px*var(--k)); line-height:1.18}
+.step .ds{font-weight:500; font-size:calc(32px*var(--k)); line-height:1.36; opacity:.78; margin-top:calc(8px*var(--k))}
+
+/* сравнение */
+.cmp{width:100%; margin-top:calc(44px*var(--k)); display:flex; flex-direction:column; gap:calc(24px*var(--k))}
+.cmp.split{flex-direction:row}
+.cmp.split > div{flex:1}
+.cmp .bad{background:var(--card); color:var(--card-ink)}
+.cmp .bad .txt{opacity:.8}
+.cmp .bad .lbl{color:var(--accent)}
+.cmp .good{background:var(--ink); color:var(--paper)}
+.t-ink .cmp .good{background:var(--sage); color:var(--ink)}
+.cmp .good .lbl{color:var(--sage)}
+.t-ink .cmp .good .lbl{color:var(--ink)}
+
+/* статистика */
+.stat{font-family:var(--f-head); font-weight:700; font-size:calc(250px*var(--k)*var(--kt,1)); line-height:.86; letter-spacing:-0.05em; color:var(--accent)}
+.t-sage .stat,.t-accent .stat{color:var(--ink)}
+.bars{position:absolute; right:var(--pad); bottom:calc(var(--bottom) - 10px); display:flex; align-items:flex-end; gap:18px; height:320px; z-index:2}
+.bars i{width:56px; border-radius:20px 20px 6px 6px; background:var(--sage); opacity:.9}
+.bars i.last{background:var(--accent); opacity:1}
+.t-sage .bars i{background:var(--paper)}
+
+/* цитата */
+.qmark{font-family:var(--f-head); font-weight:700; font-size:calc(260px*var(--k)); line-height:.7; color:var(--accent); height:calc(150px*var(--k))}
+.quote{font-weight:600; font-size:calc(56px*var(--k)*var(--kt,1)); line-height:1.24; letter-spacing:-0.015em}
+.author{display:flex; align-items:center; gap:24px; margin-top:calc(48px*var(--k))}
+.author img{width:110px; height:110px; border-radius:50%; object-fit:cover}
+.author .nm{font-weight:700; font-size:calc(34px*var(--k))}
+.author .rl{font-weight:500; font-size:calc(28px*var(--k)); color:var(--muted); margin-top:4px}
+
+/* картинка */
+.pic{width:100%; flex:1 1 auto; min-height:0; border-radius:calc(44px*var(--k)); overflow:hidden; margin-top:calc(40px*var(--k)); position:relative}
+.pic img{width:100%; height:100%; object-fit:cover; display:block}
+.pic.contain{border-radius:0; overflow:visible}
+.pic.contain img{object-fit:contain}
+.pic.top{margin-top:0; margin-bottom:calc(40px*var(--k))}
+
+/* CTA */
+.cta-btn{display:inline-flex; align-items:center; gap:22px; background:var(--accent); color:var(--white); font-weight:700; font-size:calc(42px*var(--k)); padding:calc(34px*var(--k)) calc(60px*var(--k)); border-radius:999px; margin-top:calc(54px*var(--k)); box-shadow:0 14px 34px rgba(255,130,52,.28)}
+.t-accent .cta-btn{background:var(--ink); box-shadow:none}
+.cta-btn svg{width:44px; height:44px; stroke-width:2.6}
+.cta-btn.to-bottom{margin-top:auto}
+.actions{display:flex; gap:calc(34px*var(--k)); margin-top:calc(46px*var(--k)); flex-wrap:wrap}
+.act{display:flex; align-items:center; gap:18px; font-weight:600; font-size:calc(33px*var(--k))}
+.act .ic{width:calc(72px*var(--k)); height:calc(72px*var(--k)); border-radius:50%; border:3px solid var(--line); display:grid; place-items:center}
+.act .ic svg{width:50%; height:50%; stroke-width:2.2}
+.tagline{position:relative; display:inline-block; font-family:var(--f-script); font-weight:600; font-size:calc(76px*var(--k)); line-height:1.05; transform:rotate(-5deg); transform-origin:left center; margin-top:auto; padding-bottom:22px; color:var(--ink)}
+.t-ink .tagline{color:var(--sage)}
+.t-sage .tagline,.t-accent .tagline{color:var(--paper)}
+.tagline svg{position:absolute; left:4%; bottom:-6px; width:96%; height:34px; overflow:visible}
+.handle-big{font-weight:700; font-size:calc(32px*var(--k)); opacity:.7; margin-top:calc(26px*var(--k))}
+
+
+/* до → после */
+.ba{width:100%; flex:1 1 auto; min-height:0; display:flex; justify-content:center; gap:28px; margin-top:calc(40px*var(--k)); position:relative}
+.ba figure{flex:0 1 auto; height:100%; aspect-ratio:var(--ratio, 9/16); position:relative; border-radius:calc(36px*var(--k)); overflow:hidden; background:var(--card)}
+.ba figure img{width:100%; height:100%; object-fit:cover; display:block}
+.ba .tag{position:absolute; left:50%; bottom:22px; transform:translateX(-50%); white-space:nowrap; padding:12px 22px; border-radius:999px; background:var(--paper); color:var(--ink); font-weight:700; font-size:calc(25px*var(--k)); letter-spacing:.1em; text-transform:uppercase}
+.ba .after .tag{background:var(--accent); color:var(--white)}
+.ba .mid{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:96px; height:96px; border-radius:50%; background:var(--sage); color:var(--white); display:grid; place-items:center; box-shadow:0 10px 30px rgba(15,45,31,.25); z-index:2}
+.ba .mid svg{width:46px; height:46px; stroke-width:2.6}
+
+/* декор: блобы */
+.blob{position:absolute; border-radius:58% 42% 55% 45% / 47% 58% 42% 53%}
+.blob.s{background:var(--sage)}
+.blob.a{background:var(--accent)}
+.blob.p{background:var(--paper)}
+.t-ink .blob.s{opacity:.2}
+.t-sage .blob.p{opacity:.38}
+.t-accent .blob.p{opacity:.3}
+.t-cream .blob.s{opacity:.9}
+.thread{position:absolute; inset:0; width:100%; height:100%}
+.graphic{position:absolute; z-index:2}
+
+/* ───────── ПРЕВЬЮ / ИНТЕРФЕЙС (не попадает в PNG) ───────── */
+body.ui{padding:96px 40px 60px; font-family:var(--f-body)}
+.toolbar{position:fixed; top:0; left:0; right:0; z-index:100; display:flex; gap:12px; align-items:center; padding:14px 24px; background:#0F2D1F; color:#FDF5EA; font:600 15px/1 var(--f-body)}
+.toolbar b{font-weight:700; margin-right:auto; letter-spacing:.02em}
+.toolbar button,.toolbar label{background:#FDF5EA; color:#0F2D1F; border:0; border-radius:999px; padding:10px 18px; font:700 14px/1 var(--f-body); cursor:pointer}
+.toolbar button.on{background:#FF8234; color:#fff}
+.toolbar input{vertical-align:middle}
+.strip{display:flex; flex-wrap:wrap; gap:28px}
+.frame{position:relative; width:calc(var(--W) * var(--s)); height:calc(var(--H) * var(--s)); box-shadow:0 8px 28px rgba(0,0,0,.14); border-radius:6px; overflow:hidden; flex:none}
+.frame > .slide{transform:scale(var(--s)); transform-origin:0 0; position:absolute; top:0; left:0}
+.frame .num{position:absolute; left:8px; bottom:-30px}
+.cap{font:600 13px/1.2 var(--f-body); color:#555; margin-top:8px}
+.qa{margin:22px 0 0; padding:14px 18px; background:#fff3e8; border-left:5px solid #FF8234; font:500 14px/1.5 var(--f-body); white-space:pre-line; display:none}
+body.editing [contenteditable]{outline:2px dashed rgba(255,130,52,.8); outline-offset:4px}
+body.render{padding:0; background:transparent}
+body.render .slide{margin:0}
+</style>
+</head>
+
+{# ═════════════ МАКРОСЫ ═════════════ #}
+
+{% macro progress(s) -%}
+<div class="progress">{% for n in range(s.total) %}<i class="{{ 'now' if n == s.i else ('done' if n < s.i else '') }}"></i>{% endfor %}</div>
+{%- endmacro %}
+
+{% macro head(s) -%}
+<div class="head">
+  <img class="logo" src="{{ s.logo }}" alt="{{ brand.name }}">
+  {% if s.counter %}<span class="handle">{{ '%02d' % (s.i + 1) }} / {{ '%02d' % s.total }}</span>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro swipe(s) -%}
+{% if not s.last and s.swipe is not sameas false %}
+<div class="swipe">
+  {% if s.i == 0 and s.swipe_label is not sameas false %}<span class="lbl">{{ t.swipe }}</span>{% endif %}
+  <span class="btn">{{ icon('arrow-right') }}</span>
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro blobs(s) -%}
+{% if s.decor != 'none' and blobs_on %}
+  {% set v = s.decor if s.decor in ['a','b','c','d'] else ['a','b','c','d'][s.i % 4] %}
+  {% set a2 = 'p' if s.theme in ['sage','accent'] else 's' %}
+  {% set b2 = 'p' if s.theme == 'accent' else 'a' %}
+  {% if v == 'a' %}
+    <span class="blob {{ a2 }}" style="width:470px;height:400px;top:-230px;right:-170px;transform:rotate(18deg)"></span>
+    <span class="blob {{ b2 }}" style="width:300px;height:250px;bottom:-150px;left:-130px;transform:rotate(-12deg)"></span>
+  {% elif v == 'b' %}
+    <span class="blob {{ b2 }}" style="width:240px;height:210px;top:-120px;left:-110px;transform:rotate(30deg)"></span>
+    <span class="blob {{ a2 }}" style="width:430px;height:360px;bottom:-200px;right:-190px;transform:rotate(-20deg)"></span>
+  {% elif v == 'c' %}
+    <span class="blob {{ a2 }}" style="width:380px;height:330px;top:-190px;right:-120px;transform:rotate(-8deg)"></span>
+  {% else %}
+    <span class="blob {{ b2 }}" style="width:200px;height:180px;top:-90px;right:-80px;transform:rotate(40deg)"></span>
+    <span class="blob {{ a2 }}" style="width:360px;height:300px;bottom:-190px;left:-150px;transform:rotate(10deg)"></span>
+  {% endif %}
+{% endif %}
+{%- endmacro %}
+
+{% macro thread(s) -%}
+{% if thread_path and s.thread is not sameas false %}
+{% set tc = c.paper if s.theme in ['sage','accent'] else c.sage %}
+<svg class="thread" viewBox="{{ s.i * W }} 0 {{ W }} {{ H }}" preserveAspectRatio="none">
+  <defs><marker id="th-ah-{{ s.i }}" viewBox="0 0 10 10" refX="4.2" refY="5" markerWidth="3.1" markerHeight="3.1" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{{ tc }}"/></marker></defs>
+  <path d="{{ thread_path }}" fill="none" stroke="{{ tc }}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#th-ah-{{ s.i }})"/>
+</svg>
+{% endif %}
+{%- endmacro %}
+
+{# фирменная графика «рост»: столбики + стрелка + оранжевая волна #}
+{% macro g_growth(s, x='right:-30px', y='bottom:150px', w=600) -%}
+{% set bgc = c[s.theme] if s.theme in c else c.paper %}{% set bar = mix(c.sage, bgc, 0.4) %}
+<svg class="graphic" style="{{ x }};{{ y }};width:{{ w }}px" viewBox="0 0 600 540">
+  <defs><marker id="g-ah-{{ s.i }}" viewBox="0 0 10 10" refX="3.6" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{{ c.sage }}"/></marker></defs>
+  <path d="M600 300 C 520 330, 470 420, 380 470 C 330 500, 300 540, 300 540 L600 540 Z" fill="{{ c.accent }}"/>
+  <rect x="40"  y="360" width="112" height="180" rx="26" fill="{{ bar }}"/>
+  <rect x="176" y="280" width="112" height="260" rx="26" fill="{{ bar }}"/>
+  <rect x="312" y="200" width="112" height="340" rx="26" fill="{{ bar }}"/>
+  <path d="M40 500 C 230 485, 370 390, 470 175" fill="none" stroke="{{ c.sage }}" stroke-width="58" stroke-linecap="round" marker-end="url(#g-ah-{{ s.i }})"/>
+</svg>
+{%- endmacro %}
+
+{% macro g_target(s) -%}
+<svg class="graphic" style="right:40px;bottom:170px;width:430px" viewBox="0 0 200 200">
+  <circle cx="92" cy="108" r="84" fill="none" stroke="{{ c.sage }}" stroke-width="14"/>
+  <circle cx="92" cy="108" r="52" fill="none" stroke="{{ c.sage }}" stroke-width="14" opacity=".7"/>
+  <circle cx="92" cy="108" r="20" fill="{{ c.accent }}"/>
+  <path d="M96 104 L170 30" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+  <path d="M150 30 L174 26 L170 50" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+{%- endmacro %}
+
+{% macro graphic(s) -%}
+{% if s.graphic == 'growth' %}{{ g_growth(s, 'right:-20px', 'bottom:150px', 540) }}
+{% elif s.graphic == 'growth-small' %}{{ g_growth(s, 'right:40px', 'bottom:190px', 380) }}
+{% elif s.graphic == 'target' %}{{ g_target(s) }}
+{% endif %}
+{%- endmacro %}
+
+{% macro kicker(s) -%}
+{% if s.kicker %}<div class="kicker {{ 'fill' if s.kicker_fill else '' }} ed">{% if s.kicker_icon %}{{ icon(s.kicker_icon) }}{% endif %}{{ s.kicker }}</div>{% endif %}
+{%- endmacro %}
+
+{% macro marker(kind, item, n) -%}
+{% if kind == 'cross' %}<span class="mk cross">{{ icon('x') }}</span>
+{% elif kind == 'num' %}<span class="mk num">{{ n }}</span>
+{% elif kind == 'icon' %}<span class="mk icon">{{ icon(item.icon or 'circle') }}</span>
+{% else %}<span class="mk check">{{ icon('check') }}</span>{% endif %}
+{%- endmacro %}
+
+{# ───── макеты ───── #}
+
+{% macro L_cover(s) -%}
+<div class="content {{ s.align }}" {% if s.graphic in ['growth','target'] %}style="bottom:{{ 150 + 330 }}px"{% endif %}>
+  {{ kicker(s) }}
+  <h1 class="h h-xl ed fit-h" style="max-width:{{ s.title_width or 900 }}px">{{ s.title }}</h1>
+  {% if s.text %}<p class="lead ed" style="max-width:{{ s.text_width or 760 }}px">{{ s.text }}</p>{% endif %}
+  {% if s.image %}<div class="pic {{ 'contain' if s.image_fit == 'contain' else '' }}"><img src="{{ s.image }}" alt="" style="object-position:{{ s.image_focus or '50% 50%' }}"></div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro L_text(s) -%}
+<div class="content {{ s.align or 'middle' }}">
+  {% if s.icon %}<div class="tile" style="margin-bottom:calc(46px*var(--k))">{{ icon(s.icon) }}</div>{% endif %}
+  {{ kicker(s) }}
+  <h2 class="h h-l ed fit-h">{{ s.title }}</h2>
+  {% if s.text %}<div class="body ed">{{ s.text }}</div>{% endif %}
+  {% if s.image %}<div class="pic {{ 'contain' if s.image_fit == 'contain' else '' }}"><img src="{{ s.image }}" alt="" style="object-position:{{ s.image_focus or '50% 50%' }}"></div>{% endif %}
+  {% if s.note %}<div class="gap"></div><div class="card tip {{ 'pad-top' if s.image else '' }}">{% if s.note_label %}<div class="lbl">{{ icon(s.note_icon or 'lightbulb') }}<span class="ed">{{ s.note_label }}</span></div>{% endif %}<div class="txt ed">{{ s.note }}</div></div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro L_number(s) -%}
+<div class="content">
+  <div class="toprow">
+    <div class="bignum ed">{{ s.number }}</div>
+    {% if s.icon %}<div class="tile">{{ icon(s.icon) }}</div>{% endif %}
+  </div>
+  {{ kicker(s) }}
+  <h2 class="h h-l ed fit-h">{{ s.title }}</h2>
+  {% if s.text %}<div class="body ed">{{ s.text }}</div>{% endif %}
+  {% if s.tip %}<div class="gap"></div><div class="card tip"><div class="lbl">{{ icon(s.tip_icon or 'check') }}<span class="ed">{{ s.tip_label }}</span></div><div class="txt ed">{{ s.tip }}</div></div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro L_list(s) -%}
+<div class="content {{ s.align or 'middle' }}">
+  {{ kicker(s) }}
+  <h2 class="h h-m ed fit-h">{{ s.title }}</h2>
+  {% if s.text %}<div class="body ed">{{ s.text }}</div>{% endif %}
+  <div class="list {{ 'lined' if s.lined else '' }} {{ 'big' if s['items']|length <= 3 else '' }}">
+    {% for it in s['items'] %}
+    <div class="li">{{ marker(s.marker or 'check', it, loop.index) }}<div><div class="tt ed">{{ it.title }}</div>{% if it.text %}<div class="ds ed">{{ it.text }}</div>{% endif %}</div></div>
+    {% endfor %}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro L_steps(s) -%}
+<div class="content {{ s.align or 'middle' }}">
+  {{ kicker(s) }}
+  <h2 class="h h-m ed fit-h">{{ s.title }}</h2>
+  <div class="steps {{ 'one' if s.columns == 1 else '' }}">
+    {% for it in s['items'] %}
+    <div class="step"><div class="n">#{{ '%02d' % loop.index }}</div><div class="tt ed">{{ it.title }}</div>{% if it.text %}<div class="ds ed">{{ it.text }}</div>{% endif %}</div>
+    {% endfor %}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro L_compare(s) -%}
+<div class="content {{ s.align or 'middle' }}">
+  {{ kicker(s) }}
+  <h2 class="h h-m ed fit-h">{{ s.title }}</h2>
+  <div class="cmp {{ 'split' if s.split else '' }}">
+    <div class="card bad"><div class="lbl">{{ icon('x') }}<span class="ed">{{ s.bad_label }}</span></div><div class="txt ed">{{ s.bad }}</div></div>
+    <div class="card good"><div class="lbl">{{ icon('check') }}<span class="ed">{{ s.good_label }}</span></div><div class="txt ed">{{ s.good }}</div></div>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro L_stat(s) -%}
+<div class="content {{ s.align }}">
+  {{ kicker(s) }}
+  <div class="stat ed fit-h">{{ s.value }}</div>
+  <h2 class="h h-m ed fit-h" style="margin-top:calc(36px*var(--k)); max-width:{{ 520 if s.bars else 900 }}px">{{ s.title }}</h2>
+  {% if s.text %}<div class="body ed" style="max-width:{{ 500 if s.bars else 900 }}px">{{ s.text }}</div>{% endif %}
+</div>
+{% if s.bars %}<div class="bars">{% for b in s.bars %}<i class="{{ 'last' if loop.last else '' }}" style="height:{{ (b / (s.bars|max) * 100)|round(1) }}%"></i>{% endfor %}</div>{% endif %}
+{%- endmacro %}
+
+{% macro L_quote(s) -%}
+<div class="content middle">
+  <div class="qmark">“</div>
+  <div class="quote ed fit-h">{{ s.quote }}</div>
+  {% if s.author %}<div class="author">{% if s.avatar %}<img src="{{ s.avatar }}" alt="">{% endif %}<div><div class="nm ed">{{ s.author }}</div>{% if s.role %}<div class="rl ed">{{ s.role }}</div>{% endif %}</div></div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro L_image(s) -%}
+<div class="content">
+  {% if s.image_pos == 'top' %}<div class="pic top {{ 'contain' if s.image_fit == 'contain' else '' }}"><img src="{{ s.image }}" alt="" style="object-position:{{ s.image_focus or '50% 50%' }}"></div>{% endif %}
+  {{ kicker(s) }}
+  <h2 class="h h-m ed fit-h">{{ s.title }}</h2>
+  {% if s.text %}<div class="body ed">{{ s.text }}</div>{% endif %}
+  {% if s.image_pos != 'top' %}<div class="pic {{ 'contain' if s.image_fit == 'contain' else '' }}"><img src="{{ s.image }}" alt="" style="object-position:{{ s.image_focus or '50% 50%' }}"></div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro L_cta(s) -%}
+<div class="content {{ s.align }}">
+  {{ kicker(s) }}
+  <h2 class="h h-l ed fit-h" style="max-width:{{ s.title_width or 860 }}px">{{ s.title }}</h2>
+  {% if s.text %}<div class="body ed" style="max-width:{{ s.text_width or 700 }}px">{{ s.text }}</div>{% endif %}
+  {% if s.button %}<div class="cta-btn {{ 'to-bottom' if s.button_bottom else '' }}"><span class="ed">{{ s.button }}</span>{{ icon(s.button_icon or 'arrow-right') }}</div>{% endif %}
+  {% if s.actions %}<div class="actions">
+    {% for a in s.actions %}{% set m = {'save':'bookmark','share':'send','comment':'message-circle','follow':'user-plus'} %}
+    <div class="act"><span class="ic">{{ icon(m.get(a, a)) }}</span><span class="ed">{{ t.get(a, a) }}</span></div>
+    {% endfor %}
+  </div>{% endif %}
+  {% if handle %}<div class="handle-big">{{ handle }}</div>{% endif %}
+  {% if s.tagline is not sameas false %}
+  <div class="tagline ed">{{ s.tagline or t.tagline }}<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M2 26 C 90 14, 190 6, 298 3" fill="none" stroke="{{ c.ink if s.theme == 'accent' else c.accent }}" stroke-width="5" stroke-linecap="round"/></svg></div>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro L_beforeafter(s) -%}
+<div class="content">
+  {{ kicker(s) }}
+  <h2 class="h h-m ed fit-h">{{ s.title }}</h2>
+  {% if s.text %}<div class="body ed">{{ s.text }}</div>{% endif %}
+  <div class="ba" style="--ratio:{{ s.ratio or '9/16' }}">
+    <figure><img src="{{ s.before }}" alt="" style="object-position:{{ s.before_focus or '50% 35%' }}"><span class="tag ed">{{ s.before_label }}</span></figure>
+    <figure class="after"><img src="{{ s.after }}" alt="" style="object-position:{{ s.after_focus or '50% 35%' }}"><span class="tag ed">{{ s.after_label }}</span></figure>
+    <span class="mid">{{ icon('arrow-right') }}</span>
+  </div>
+</div>
+{%- endmacro %}
+
+{% set LAYOUTS = {'cover':L_cover,'text':L_text,'number':L_number,'list':L_list,'steps':L_steps,'compare':L_compare,'stat':L_stat,'quote':L_quote,'image':L_image,'beforeafter':L_beforeafter,'cta':L_cta} %}
+
+<body class="ui">
+<div class="toolbar">
+  <b>{{ brand.name }} · {{ title }} · {{ lang|upper }}</b>
+  <label>Масштаб <input type="range" id="zoom" min="0.2" max="1" step="0.02" value="0.36"></label>
+  <button id="bEdit" title="Править тексты прямо на слайдах">✎ Править</button>
+  <button id="bPng">⬇ Скачать PNG</button>
+  <button id="bHtml" title="Сохранить HTML с правками">💾 Сохранить HTML</button>
+</div>
+<div class="strip" id="strip">
+{% for s in slides %}
+<div class="frame" style="--s:.36">
+<section class="slide t-{{ s.theme }}" data-n="{{ '%02d' % (s.i + 1) }}" data-type="{{ s.type }}">
+  {% if s.bg_image %}<div class="bgimg"><img src="{{ s.bg_image }}" alt="" style="object-position:{{ s.bg_focus or '50% 50%' }}"><div class="ov" style="background:{{ s.overlay or 'linear-gradient(180deg, rgba(15,45,31,.55) 0%, rgba(15,45,31,0) 20%, rgba(15,45,31,0) 36%, rgba(15,45,31,.88) 66%, rgba(15,45,31,.97) 100%)' }}"></div></div>{% endif %}
+  <div class="decor">{{ blobs(s) }}{{ thread(s) }}{{ graphic(s) }}</div>
+  {{ LAYOUTS[s.type](s) }}
+  <div class="chrome">{{ progress(s) }}{{ head(s) }}{{ swipe(s) }}</div>
+</section>
+</div>
+{% endfor %}
+</div>
+<div class="qa" id="qa"></div>
+
+<script>{{ vendor_js }}</script>
+<script>
+(function(){
+  const W={{ W }}, H={{ H }};
+  const R = new URLSearchParams(location.search).get('render') === '1';
+  const qa = [];
+  if (R){ document.body.className='render'; document.querySelector('.toolbar').remove();
+          document.querySelectorAll('.frame').forEach(f=>{ f.replaceWith(f.firstElementChild); }); }
+
+  /* ── автоподгонка текста: уменьшаем шрифт слайда, пока всё не влезет ── */
+  function fitSlide(sl){
+    const c = sl.querySelector('.content'); if(!c) return;
+    let k = 1; sl.style.setProperty('--k', k);
+    // горизонталь: длинные слова в заголовках
+    sl.querySelectorAll('.fit-h').forEach(el=>{
+      let kt=1; el.style.setProperty('--kt',kt);
+      while (el.scrollWidth > el.clientWidth + 1 && kt > 0.6){ kt -= 0.02; el.style.setProperty('--kt',kt); }
+    });
+    // переполнение считаем по реальным блокам (offset* не учитывает декоративные повороты/тени)
+    const over = ()=>{ let m=0; for (const ch of c.children){ m=Math.max(m, ch.offsetTop + ch.offsetHeight); } return m - c.clientHeight; };
+    while (over() > 1 && k > 0.76){ k -= 0.02; sl.style.setProperty('--k', k.toFixed(2)); }
+    const n = sl.dataset.n;
+    if (over() > 1) qa.push(`Слайд ${n}: текст НЕ влезает даже после уменьшения — сократить текст.`);
+    else if (k < 0.86) qa.push(`Слайд ${n}: текст пришлось уменьшить до ${Math.round(k*100)}% — лучше сократить.`);
+    // наезд контента на кнопку «листай»
+    const btn = sl.querySelector('.swipe'); if (btn){
+      const b = btn.getBoundingClientRect();
+      c.querySelectorAll('*').forEach(el=>{ if(!el.children.length && el.textContent.trim()){ const r=el.getBoundingClientRect();
+        if (r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom) qa.push(`Слайд ${n}: текст наезжает на кнопку «листай».`); }});
+    }
+  }
+  function fitAll(){ qa.length=0; document.querySelectorAll('.slide').forEach(fitSlide);
+    window.__qa = [...new Set(qa)];
+    const box=document.getElementById('qa'); if(box){ box.style.display = window.__qa.length?'block':'none'; box.textContent = 'Проверка:\n' + window.__qa.join('\n'); }
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(()=>{
+    // в превью слайды масштабированы transform'ом — на измерения scrollHeight это не влияет
+    fitAll(); document.body.dataset.ready='1';
+  });
+  if (R) return;
+
+  /* ── превью: масштаб ── */
+  const zoom=document.getElementById('zoom');
+  zoom.addEventListener('input',()=>document.querySelectorAll('.frame').forEach(f=>f.style.setProperty('--s',zoom.value)));
+
+  /* ── правка текста ── */
+  const bEdit=document.getElementById('bEdit'); let editing=false;
+  bEdit.onclick=()=>{ editing=!editing; document.body.classList.toggle('editing',editing); bEdit.classList.toggle('on',editing);
+    document.querySelectorAll('.ed').forEach(el=>{ if(editing) el.setAttribute('contenteditable','true'); else el.removeAttribute('contenteditable'); });
+    if(!editing) fitAll(); };
+
+  /* ── PNG ── */
+  function dl(url,name){ const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
+  document.getElementById('bPng').onclick=async()=>{
+    if(editing) bEdit.click();
+    const b=document.getElementById('bPng'); b.textContent='… готовлю';
+    for (const sl of document.querySelectorAll('.slide')){
+      const url = await htmlToImage.toPng(sl,{width:W,height:H,pixelRatio:1,style:{transform:'none',position:'static'}});
+      dl(url, `${sl.dataset.n}.png`); await new Promise(r=>setTimeout(r,350));
+    }
+    b.textContent='⬇ Скачать PNG';
+  };
+  /* ── сохранить HTML с правками ── */
+  document.getElementById('bHtml').onclick=()=>{
+    if(editing) bEdit.click();
+    const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+    dl(URL.createObjectURL(new Blob([html],{type:'text/html'})), 'carousel-edited.html');
+  };
+})();
+</script>
+</body>
+</html>

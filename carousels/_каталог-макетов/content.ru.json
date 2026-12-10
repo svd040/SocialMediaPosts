@@ -1,0 +1,138 @@
+{
+ "brand": "hai-facem",
+ "lang": "ru",
+ "title": "Каталог макетов",
+ "thread": true,
+ "slides": [
+  {
+   "type": "cover",
+   "theme": "paper",
+   "kicker": "Каталог",
+   "kicker_icon": "layout-grid",
+   "title": "Все макеты *одним листом*",
+   "text": "Образец каждого типа слайда. Смотри и выбирай.",
+   "graphic": "growth"
+  },
+  {
+   "type": "text",
+   "theme": "ink",
+   "kicker": "text",
+   "title": "Заголовок и *короткий* текст",
+   "text": "Подходит для проблемы, контекста, вывода.\n\nМожно добавить заметку снизу.",
+   "note": "Заметка — карточка с подсказкой или примером.",
+   "note_label": "Совет"
+  },
+  {
+   "type": "number",
+   "theme": "paper",
+   "number": "01",
+   "icon": "rocket",
+   "title": "Номер + *пункт* списка",
+   "text": "Для «5 ошибок», «7 советов» и т. п.",
+   "tip": "Карточка-решение внизу."
+  },
+  {
+   "type": "list",
+   "theme": "cream",
+   "kicker": "list",
+   "title": "Список с *галочками*",
+   "items": [
+    {
+     "title": "Пункт первый",
+     "text": "Пояснение в одну строку"
+    },
+    {
+     "title": "Пункт второй",
+     "text": "Маркеры: check, cross, num, icon"
+    },
+    {
+     "title": "Пункт третий"
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "theme": "paper",
+   "kicker": "steps",
+   "title": "Шаги *по порядку*",
+   "items": [
+    {
+     "title": "Бриф",
+     "text": "Обсуждаем задачу"
+    },
+    {
+     "title": "Стратегия",
+     "text": "План и бюджет"
+    },
+    {
+     "title": "Креативы",
+     "text": "Тексты и визуал"
+    },
+    {
+     "title": "Запуск",
+     "text": "Тест и выводы"
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "theme": "cream",
+   "kicker": "compare",
+   "title": "Было → *стало*",
+   "bad": "«Купите у нас, у нас качественно»",
+   "good": "«Костюм на свадьбу за 3 дня — или вернём деньги»",
+   "bad_label": "Было",
+   "good_label": "Стало"
+  },
+  {
+   "type": "stat",
+   "theme": "ink",
+   "kicker": "stat",
+   "value": "+240%",
+   "title": "Заявок за *3 месяца*",
+   "text": "Большая цифра + столбики роста.",
+   "bars": [
+    22,
+    35,
+    48,
+    70,
+    100
+   ]
+  },
+  {
+   "type": "quote",
+   "theme": "sage",
+   "quote": "Цитата клиента или *мысль*, которая цепляет.",
+   "author": "Имя Фамилия",
+   "role": "Должность, компания"
+  },
+  {
+   "type": "image",
+   "theme": "paper",
+   "kicker": "image",
+   "title": "Фото + *текст*",
+   "text": "Картинка из папки assets — со скруглением.",
+   "image": "assets/sample-laptop.jpg"
+  },
+  {
+   "type": "beforeafter",
+   "theme": "cream",
+   "kicker": "beforeafter",
+   "title": "До → *после*",
+   "before": "assets/sample-laptop.jpg",
+   "after": "assets/sample-laptop.jpg"
+  },
+  {
+   "type": "cta",
+   "theme": "accent",
+   "title": "Финал с *призывом*",
+   "text": "Кнопка, действия, слоган бренда.",
+   "button": "Hai Facem",
+   "actions": [
+    "save",
+    "share",
+    "comment"
+   ]
+  }
+ ]
+}

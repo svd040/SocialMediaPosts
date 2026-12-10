@@ -1,0 +1,7 @@
+.cache/
+__pycache__/
+*.pyc
+node_modules/
+.hyperframes/
+.DS_Store
+Thumbs.db
