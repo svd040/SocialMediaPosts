@@ -1,0 +1,293 @@
+{
+ "source": "voice1.mp3",
+ "duration": 18.834,
+ "text": "Nu vrei sa apari in cadru? Nu-i nevoie! Ne trimiți poze, video sau alte materiale și facem din ele un video. Sau desenăm totul de la zero. Clienții tăi văd produsul sau serviciul în nișcare Interesant? Hai s-o facem! Scrie plus in comentarii!",
+ "heard": "Nu vrei să apari în cadru? Nu e nevoie. Ne trimiți poze, video sau alte materiale și facem din ele un video. Sau desem totul de la zero. Clienții tăi văd produsul sau serviciul în mișare. Interesant? Hai să o facem! Scrie plus în comentarii.",
+ "whisper": "Nu vrei sa apari in cadru? Nu-i nevoie! Ne trimiți poze, video sau alte materiale și facem din ele un video. Sau desenăm totul de la zero.\nClienții tăi văd produsul sau serviciul în nișcare\nInteresant?\nHai s-o facem! Scrie plus in comentarii!",
+ "words": [
+  {
+   "id": "w0",
+   "text": "Nu",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "id": "w1",
+   "text": "vrei",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "id": "w2",
+   "text": "sa",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "id": "w3",
+   "text": "apari",
+   "start": 0.64,
+   "end": 0.96
+  },
+  {
+   "id": "w4",
+   "text": "in",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "id": "w5",
+   "text": "cadru?",
+   "start": 1.04,
+   "end": 1.68
+  },
+  {
+   "id": "w6",
+   "text": "Nu-i",
+   "start": 1.68,
+   "end": 1.92
+  },
+  {
+   "id": "w7",
+   "text": "nevoie!",
+   "start": 2.0,
+   "end": 2.72
+  },
+  {
+   "id": "w8",
+   "text": "Ne",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "id": "w9",
+   "text": "trimiți",
+   "start": 2.88,
+   "end": 3.44
+  },
+  {
+   "id": "w10",
+   "text": "poze,",
+   "start": 3.44,
+   "end": 4.0
+  },
+  {
+   "id": "w11",
+   "text": "video",
+   "start": 4.0,
+   "end": 4.32
+  },
+  {
+   "id": "w12",
+   "text": "sau",
+   "start": 4.48,
+   "end": 4.72
+  },
+  {
+   "id": "w13",
+   "text": "alte",
+   "start": 4.72,
+   "end": 5.12
+  },
+  {
+   "id": "w14",
+   "text": "materiale",
+   "start": 5.12,
+   "end": 5.68
+  },
+  {
+   "id": "w15",
+   "text": "și",
+   "start": 5.84,
+   "end": 6.0
+  },
+  {
+   "id": "w16",
+   "text": "facem",
+   "start": 6.0,
+   "end": 6.48
+  },
+  {
+   "id": "w17",
+   "text": "din",
+   "start": 6.48,
+   "end": 6.72
+  },
+  {
+   "id": "w18",
+   "text": "ele",
+   "start": 6.72,
+   "end": 6.88
+  },
+  {
+   "id": "w19",
+   "text": "un",
+   "start": 7.04,
+   "end": 7.28
+  },
+  {
+   "id": "w20",
+   "text": "video.",
+   "start": 7.28,
+   "end": 8.0
+  },
+  {
+   "id": "w21",
+   "text": "Sau",
+   "start": 8.0,
+   "end": 8.4
+  },
+  {
+   "id": "w22",
+   "text": "desenăm",
+   "start": 8.4,
+   "end": 8.88
+  },
+  {
+   "id": "w23",
+   "text": "totul",
+   "start": 9.2,
+   "end": 9.6
+  },
+  {
+   "id": "w24",
+   "text": "de",
+   "start": 9.6,
+   "end": 9.68
+  },
+  {
+   "id": "w25",
+   "text": "la",
+   "start": 9.68,
+   "end": 9.84
+  },
+  {
+   "id": "w26",
+   "text": "zero.",
+   "start": 9.84,
+   "end": 10.32,
+   "break": true
+  },
+  {
+   "id": "w27",
+   "text": "Clienții",
+   "start": 10.548,
+   "end": 11.028
+  },
+  {
+   "id": "w28",
+   "text": "tăi",
+   "start": 11.108,
+   "end": 11.348
+  },
+  {
+   "id": "w29",
+   "text": "văd",
+   "start": 11.508,
+   "end": 11.828
+  },
+  {
+   "id": "w30",
+   "text": "produsul",
+   "start": 11.828,
+   "end": 12.308
+  },
+  {
+   "id": "w31",
+   "text": "sau",
+   "start": 12.308,
+   "end": 12.548
+  },
+  {
+   "id": "w32",
+   "text": "serviciul",
+   "start": 12.548,
+   "end": 13.188
+  },
+  {
+   "id": "w33",
+   "text": "în",
+   "start": 13.188,
+   "end": 13.348
+  },
+  {
+   "id": "w34",
+   "text": "nișcare",
+   "start": 13.348,
+   "end": 14.068,
+   "break": true
+  },
+  {
+   "id": "w35",
+   "text": "Interesant?",
+   "start": 14.26,
+   "end": 15.22,
+   "break": true
+  },
+  {
+   "id": "w36",
+   "text": "Hai",
+   "start": 15.38,
+   "end": 15.78
+  },
+  {
+   "id": "w37",
+   "text": "s-o",
+   "start": 15.78,
+   "end": 15.94
+  },
+  {
+   "id": "w38",
+   "text": "facem!",
+   "start": 15.94,
+   "end": 16.66
+  },
+  {
+   "id": "w39",
+   "text": "Scrie",
+   "start": 16.66,
+   "end": 17.06
+  },
+  {
+   "id": "w40",
+   "text": "plus",
+   "start": 17.3,
+   "end": 17.62
+  },
+  {
+   "id": "w41",
+   "text": "in",
+   "start": 17.86,
+   "end": 18.02
+  },
+  {
+   "id": "w42",
+   "text": "comentarii!",
+   "start": 18.02,
+   "end": 18.82,
+   "break": true
+  }
+ ],
+ "segments": [
+  {
+   "text": "Nu vrei să apari în cadru? Nu e nevoie. Ne trimiți poze, video sau alte materiale și facem din ele un video. Sau desem totul de la zero.",
+   "start": 0.0,
+   "end": 10.32
+  },
+  {
+   "text": "Clienții tăi văd produsul sau serviciul în mișare.",
+   "start": 10.548,
+   "end": 14.068
+  },
+  {
+   "text": "Interesant?",
+   "start": 14.26,
+   "end": 15.22
+  },
+  {
+   "text": "Hai să o facem! Scrie plus în comentarii.",
+   "start": 15.38,
+   "end": 18.82
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ro" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/MotionPathPlugin.min.js"></script>
+    <style>
+      @font-face { font-family: "Caveat"; font-weight: 400 700; font-display: block; src: url("assets/fonts/caveat-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Caveat"; font-weight: 400 700; font-display: block; src: url("assets/fonts/caveat-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0218-021B; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F4EFE5; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #paper, #boil, #crisp { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #boil { filter: url(#boilF); }
+      #sv, #cr { position: absolute; left: 0; top: 0; overflow: visible; }
+      #hdr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .ph { position: absolute; left: 128px; top: 330px; width: 830px; font-family: "Caveat", cursive; font-weight: 700; color: #0F2D1F; line-height: 1.04; }
+      .ln { white-space: nowrap; }
+      .w { position: relative; display: inline-block; }
+      .wt { display: inline-block; clip-path: inset(-30% 100% -45% -8%); }
+      .wt.o { color: #FF8234; }
+      .pen { position: absolute; left: 0; bottom: calc(.2em - 10px); margin-left: -10px; opacity: 0; overflow: visible; }
+      #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 75% at 50% 50%, rgba(15,45,31,0) 62%, rgba(15,45,31,.16) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+      <div id="paper" class="clip" data-start="0" data-duration="20" data-track-index="0"></div>
+      <div id="boil" class="clip" data-start="0" data-duration="20" data-track-index="1" data-layout-allow-overlap>
+        <svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+        <div id="hdr"></div>
+      </div>
+      <div id="crisp" class="clip" data-start="0" data-duration="20" data-track-index="2" data-layout-allow-overlap>
+        <svg id="cr" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+      </div>
+      <div id="vig" class="clip" data-start="0" data-duration="20" data-track-index="3"></div>
+      <svg width="0" height="0" style="position:absolute">
+        <filter id="boilF" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+          <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.019" numOctaves="2" seed="3" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="6.2" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+    </div>
+    <script>gsap.registerPlugin(MotionPathPlugin);</script>
+    <script src="assets/lib.js"></script>
+    <script src="assets/film.js"></script>
+  </body>
+</html>
