@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0218-021B}
+@font-face{font-family:'Caveat';font-weight:400 700;src:url(fonts/caveat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Caveat';font-weight:400 700;src:url(fonts/caveat-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0218-021B}
+:root{--ink:#0F2D1F;--sage:#A3BF6F;--acc:#FF8234;--cream:#FAE6D8;--paper:#FDF5EA}
+html,body{margin:0;background:#333}
+#cv{position:relative;width:1640px;height:720px;overflow:hidden;font-family:'Montserrat',sans-serif;color:var(--ink)}
+.blob{position:absolute;border-radius:58% 42% 55% 45% / 47% 58% 42% 53%}
+h1{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.02}
+h1 em{font-style:normal;color:var(--acc)}
+.scr{font-family:'Caveat',cursive;font-weight:700}
+.abs{position:absolute}
+.svc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.svc li{display:flex;align-items:center;gap:20px;font-weight:700;font-size:37px;letter-spacing:-.01em;white-space:nowrap}
+.svc .ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:none}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:34px;white-space:nowrap}
+#guides{position:absolute;inset:0;pointer-events:none;display:none}
+.g-on #guides{display:block}
+</style></head><body>
+<div id="cv"></div>
+<script src="icons.js"></script>
+<script src="lib.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'a';
+const cv = document.getElementById('cv'); const add = h => cv.insertAdjacentHTML('beforeend', h);
+if (Q.get('g')) document.body.classList.add('g-on');
+// нить роста (как в каруселях): волна снизу, у правого края — подъём
+const thread = (col, y0 = 640, op = 1, w = 14) => add(`<svg class="abs" style="left:0;top:0" width="1640" height="720"><path d="M-20 ${y0} C 260 ${y0 - 40}, 520 ${y0 + 30}, 820 ${y0 - 6} S 1300 ${y0 - 20}, 1680 ${y0 - 54}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/></svg>`);
+const svcList = (dark) => `<ul class="svc">${[['target', 'Reclame pe Facebook și Instagram'], ['clapperboard', 'Reels: filmare și montaj'], ['pen-tool', 'Video animat, fără tine în cadru']].map(([i, t]) =>
+  `<li><span class="ic" style="background:${dark ? 'rgba(163,191,111,.18)' : '#A3BF6F'}">${I(i, 30, 2.4, dark ? '#A3BF6F' : '#0F2D1F')}</span>${t}</li>`).join('')}</ul>`;
+
+const TX = 650;   // текст справа: слева внизу на странице стоит аватар
+const blobs = (sageOp = 1) => {
+  add(`<div class="blob" style="width:520px;height:460px;top:-260px;left:-190px;background:var(--sage);opacity:${sageOp};transform:rotate(18deg)"></div>`);
+  add(`<div class="blob" style="width:420px;height:380px;bottom:-250px;right:-150px;background:var(--acc);transform:rotate(-12deg)"></div>`);
+};
+const head = (col = 'var(--ink)') => {
+  add(`<h1 class="abs" style="left:${TX}px;top:92px;font-size:88px;color:${col}">Reclamă și video<br>care aduc <em>clienți</em></h1>`);
+  add(`<div class="abs scr" style="left:${TX + 4}px;top:278px;font-size:58px;color:${col}">De la idee la rezultate.</div>`);
+  add(`<div class="abs" style="left:${TX}px;top:372px">${svcList(false)}</div>`);
+};
+if (V === 'a') {
+  /* A · «Светлая» — фото с реальной съёмки слева, текст справа, одна цифра-доказательство */
+  cv.style.background = 'var(--paper)'; blobs();
+  add(`<div class="blob" style="width:470px;height:520px;top:120px;left:150px;background:var(--cream);transform:rotate(-8deg)"></div>`);
+  thread('#A3BF6F', 668, 1, 12);
+  add(`<div class="abs" style="left:236px;top:84px;width:340px;height:540px;border-radius:40px;overflow:hidden;border:10px solid #fff;box-shadow:0 26px 60px rgba(15,45,31,.22);transform:rotate(-3deg)"><img src="cover1.jpg" style="width:100%;height:100%;object-fit:cover;object-position:62% 62%"></div>`);
+  add(`<div class="abs pill" style="left:226px;top:404px;background:#fff;color:var(--ink);font-size:32px;padding:12px 24px 12px 12px;box-shadow:0 18px 40px rgba(15,45,31,.18)"><span style="width:48px;height:48px;border-radius:50%;background:var(--acc);display:grid;place-items:center">${I('eye', 28, 2.4, '#fff')}</span>692K vizualizări</div>`);
+  add(`<div class="abs" style="left:500px;top:520px;width:96px;height:96px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 14px 30px rgba(15,45,31,.25)">${I('trending-up', 50, 2.6, '#A3BF6F')}</div>`);
+  head();
+}
+if (V === 'b') {
+  /* B · «Тёмная» — как тёмные слайды каруселей: столбики роста слева, заголовок + пилюли справа */
+  cv.style.background = 'var(--ink)'; cv.style.color = '#fff'; blobs(.2);
+  thread('#A3BF6F', 668, .9, 12);
+  const bars = [[290, 150], [376, 225], [462, 300], [548, 390]];
+  add(`<svg class="abs" style="left:0;top:0" width="1640" height="720">
+    ${bars.map(([x, h], i) => `<rect x="${x}" y="${540 - h}" width="64" height="${h}" rx="16" fill="${i === 3 ? '#FF8234' : '#A3BF6F'}" opacity="${i === 3 ? 1 : .45 + i * .2}"/>`).join('')}
+    <path d="M262 450 L380 360 L460 392 L596 196" fill="none" stroke="#FDF5EA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M548 192 L604 188 L602 244" fill="none" stroke="#FDF5EA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+  add(`<h1 class="abs" style="left:${TX}px;top:96px;font-size:88px;color:#fff">Mai mulți clienți<br>din <em>Facebook</em><br><em>și Instagram</em></h1>`);
+  add(`<div class="abs" style="left:${TX}px;top:404px;display:flex;gap:18px">${[['target', 'Reclame'], ['clapperboard', 'Reels'], ['pen-tool', 'Animație']].map(([i, t]) => `<span class="pill" style="border:3px solid rgba(163,191,111,.7);color:#fff">${I(i, 34, 2.4, '#A3BF6F')}${t}</span>`).join('')}</div>`);
+  add(`<div class="abs scr" style="left:${TX + 4}px;top:514px;font-size:56px;color:#FDF5EA">De la idee la rezultate.</div>`);
+}
+if (V === 'c') {
+  /* C · «С персонажем» — рисованный телефон из демо-мультика (одобрен 01.12) слева, текст справа */
+  cv.style.background = `url(${texture(11, [253, 245, 234])})`; blobs();
+  let S = '';
+  const ink = (d, w = 5, col = C.ink) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  S += shp(hrect(-280, -455, 560, 910, 80, 30, 2.2), C.cream, { hatch: HT([-280, -455, 560, 910], 120, 31), ink: 7 });
+  S += shp(hrect(-240, -360, 480, 720, 30, 32, 1.6), '#FFFBF4', { ink: 5 });
+  [[-150, 150], [-50, 230], [50, 310], [150, 390]].forEach(([x, h], i) => { S += shp(hrect(x - 38, 250 - h, 76, h, 14, 50 + i, 1.2), i === 3 ? C.orange : C.sage, { hatch: HT([x - 38, 250 - h, 76, h], 40, 60 + i), ink: 5 }); });
+  S += ink(hpoly([[-200, 120], [-90, 20], [10, 60], [190, -190]], false, 70, 1.4, 10), 12, C.ink);
+  S += ink(hpoly([[130, -196], [196, -200], [192, -134]], false, 71, 1, 8), 12, C.ink);
+  S += ink(hline(-200, 290, 200, 292, 72, 1.4), 5, C.pencil);
+  S += `${ink(hpoly([[-72, -400], [-48, -424], [-24, -400]], false, 39, .8, 6), 6)}${ink(hpoly([[24, -400], [48, -424], [72, -400]], false, 40, .8, 6), 6)}${shp(hell(-84, -384, 14, 7, 41, .5), C.orangeL, { ink: 0 })}${shp(hell(84, -384, 14, 7, 42, .5), C.orangeL, { ink: 0 })}`;
+  S += ink(hpoly([[-62, 400], [-30, 420], [0, 426], [30, 420], [62, 400]], false, 44, .8, 8), 9);
+  const heart = (cx, cy, s, seed) => { const p = []; for (let i = 0; i < 40; i++) { const t = i / 40 * 2 * Math.PI; p.push([cx + s * 16 * Math.pow(Math.sin(t), 3) / 17, cy - s * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17]); } return shp(hpoly(p, true, seed, 1, 8), C.red, { ink: 4 }); };
+  const star = (cx, cy, r, seed, col) => { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; p.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); } return shp(hpoly(p, true, seed, 1.2, 8), col, { ink: 4 }); };
+  add(`<svg class="abs" style="left:0;top:0;filter:url(#boilF)" width="1640" height="720">
+    <defs><filter id="boilF"><feTurbulence type="fractalNoise" baseFrequency="0.019" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+    <g transform="translate(430 352) rotate(-4) scale(.58)">${S}</g>
+    ${heart(604, 210, 32, 80)}${heart(590, 560, 24, 81)}${star(262, 140, 26, 82, C.yellow)}${star(588, 450, 18, 83, C.sage)}
+  </svg>`);
+  head();
+}
+add(`<div id="guides">
+  <div class="abs" style="left:180px;top:0;width:1280px;height:720px;outline:4px dashed #E5483B"></div>
+  <div class="abs" style="left:0;top:48px;width:1640px;height:624px;outline:4px dashed #2E7DD7"></div>
+  <div class="abs" style="left:40px;top:500px;width:300px;height:300px;border-radius:50%;background:rgba(46,125,215,.25)"></div></div>`);
+document.fonts.ready.then(() => setTimeout(() => document.body.dataset.ready = 1, 150));
+</script></body></html>
