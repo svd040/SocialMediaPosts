@@ -13,7 +13,8 @@ S = {
                    b='b_orig', a='a_anim', t=(2.2, 3.0, 4.3, 4.9)),
     'cercei': dict(before='cercei_orig.mp4', after='cercei_fin.mp4', start=0.0, dur=9.36, off=0.025, mode='video',
                    b='b_orig', a='a_anim', t=(2.0, 2.8, 4.4, 5.0)),
-    'mona':   dict(before='mona.mp4', after='mona.mp4', start=0.0, dur=8.3, off=0.0, mode='sketch',
+    # «Доска улик» (одобренный финал): 4,5–13,8 с — пустая стена, крюки, Мона Лиза на доске, «сняли», штамп «ЗАКРЫТ»
+    'mona':   dict(before='doska.mp4', after='doska.mp4', start=4.50, dur=9.60, off=0.0, mode='sketch', fade=0.10, audio_end=9.31,
                    b='b_sketch', a='a_final', t=(2.0, 2.8, 4.2, 4.8)),
     'demo':   dict(before='voice_frames', after='demo.mp4', start=0.0, dur=7.95, off=0.0, mode='voice',
                    b='b_voice', a='a_anim', t=(2.0, 2.8, 4.0, 4.6), voice='/home/claude/socialmediaposts/video/2026-12-01_hai-facem-demo/src/voice1.mp3'),
@@ -115,7 +116,11 @@ def build(key):
         mix = ab * (1 - g) + aa * g
     else:
         mix = aa
-    fo = int(0.25 * 48000); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
+    if 'audio_end' in c:   # картинка держит удар (штамп), а звук обрывается на паузе перед следующим словом
+        e = int(c['audio_end'] * 48000); mix[e:] = 0
+        fo = int(c.get('fade', 0.25) * 48000); mix[e - fo:e] *= np.linspace(1, 0, fo)[:, None]
+    else:
+        fo = int(c.get('fade', 0.25) * 48000); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
     fi = int(0.02 * 48000); mix[:fi] *= np.linspace(0, 1, fi)[:, None]
     pk = np.abs(mix).max()
     if pk > 0.89: mix *= 0.89 / pk
