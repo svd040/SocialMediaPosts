@@ -1,14 +1,14 @@
-"""Видео-сторис «до/после» в стиле образца Джозефа (11.12): тёмный фон с бликами, сверху комментарий-сомнение
-и карточка заказа Hai Facem с галочками «готово», посередине два ролика одновременно — ДО маленький слева
-(наклонён), ПОСЛЕ большой справа, внизу монтажная дорожка с бегущей линией. Звук — готового ролика.
+"""Видео-сторис «до/после» (11.12, упрощено по просьбе Джозефа: «убери дорожки, оставь только до и после»):
+тёмный фон с бликами, два ролика одновременно — ДО слева (наклонён, за ПОСЛЕ), ПОСЛЕ крупно справа,
+на каждом плашка. Больше ничего. Звук — готового ролика.
 python3 compose2.py ras cercei mona demo"""
 import subprocess, sys, json
 import numpy as np, cv2
 from compose import S, frames, sketch, audio, FPS
 
 W, H = 1080, 1920
-BW, BH, BX, BY, BROT = 370, 658, 152, 752, -4.0         # карточка ДО
-AW, AH, AX, AY = 492, 874, 518, 590                     # карточка ПОСЛЕ
+BW, BH, BX, BY, BROT = 400, 711, 34, 624, -4.0         # карточка ДО
+AW, AH, AX, AY = 650, 1156, 390, 382                     # карточка ПОСЛЕ
 R = 26
 
 def rgba(path): return cv2.imread(path, cv2.IMREAD_UNCHANGED)
@@ -40,7 +40,7 @@ def card(img, mask, pill, border=(255, 255, 255), bop=70):
     a = (edge.astype(np.uint16) * bop // 255)[..., None]
     c[..., :3] = ((np.array(border, np.uint16) * a + c[..., :3].astype(np.uint16) * (255 - a)) // 255).astype(np.uint8)
     if pill is not None:
-        ph, pw = pill.shape[:2]; x, y = 16, 16
+        ph, pw = pill.shape[:2]; x, y = 8, 10
         sub = c[y:y + ph, x:x + pw]; pa = pill[..., 3:4].astype(np.uint16)
         sub[..., :3] = ((pill[..., :3].astype(np.uint16) * pa + sub[..., :3].astype(np.uint16) * (255 - pa)) // 255).astype(np.uint8)
     return c
@@ -54,9 +54,8 @@ def rot(c, deg):
 def ease(u): u = min(1, max(0, u)); return 1 - (1 - u) ** 3
 
 def build(key):
-    c = S[key]; n = int(round(c['dur'] * FPS)); D = c['dur']; ui = f'ui/{key}'; bx = json.load(open(f'{ui}/boxes.json'))
-    bg = cv2.imread(f'{ui}/bg.png'); L = {k: rgba(f'{ui}/{k}.png') for k in ['comment', 'job', 'tl', 'pb', 'pa', 'br', 'done']}
-    chips = [rgba(f'{ui}/chip{i}.png') for i in range(3)]
+    c = S[key]; n = int(round(c['dur'] * FPS)); D = c['dur']; ui = f'ui/{key}'; 
+    bg = cv2.imread(f'{ui}/bg.png'); L = {k: rgba(f'ui/{k}.png') for k in ['pb', 'pa']}
     mB, mA = round_mask(BW, BH, R), round_mask(AW, AH, R)
     shB, pB = shadow(BW, BH, R); shA, pA = shadow(AW, AH, R, 34, 170); shB, _, _ = rot(shB, BROT)[0], 0, 0
     # видео: ПОСЛЕ — всегда из готового ролика; ДО — оригинал / набросок / голосовое
@@ -64,7 +63,6 @@ def build(key):
     bef = frames(c['before'], c['start'], n) if c['mode'] == 'video' else None
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                             '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', f'_{key}_v2.mp4'], stdin=subprocess.PIPE)
-    lane_l, lane_r, ph_y0, ph_y1 = 144, 1002, 1490, 1640
     for k in range(n):
         t = k / FPS
         fa = next(aft)
@@ -75,29 +73,14 @@ def build(key):
         # фон медленно плывёт
         dx = -40 * t / D; M = np.float32([[1, 0, dx], [0, 1, 0]])
         fr = cv2.warpAffine(bg, M, (W, H), borderMode=cv2.BORDER_REFLECT)
-        # вход элементов
         e = lambda a, b: ease((t - a) / (b - a))
-        blend(fr, L['tl'], bx['tl'][0], bx['tl'][1] + 60 * (1 - e(.3, .7)), e(.3, .7))
-        blend(fr, L['comment'], bx['comment'][0], bx['comment'][1] - 40 * (1 - e(0, .35)), e(0, .35))
-        blend(fr, L['job'], bx['job'][0], bx['job'][1] - 30 * (1 - e(.1, .45)), e(.1, .45))
-        if t >= 1.1:
-            blend(fr, L['done'], bx['done'][0], bx['done'][1], e(1.1, 1.3))
-            for i, ch in enumerate(chips):
-                t0 = 1.4 + .35 * i
-                if t >= t0: blend(fr, ch, bx[f'chip{i}'][0], bx[f'chip{i}'][1] + 10 * (1 - e(t0, t0 + .2)), e(t0, t0 + .2))
         # ДО (наклонён), под ПОСЛЕ
-        cb, ox, oy = rot(card(B, mB, L['pb']), BROT); eb = e(.15, .55); xB = BX - 160 * (1 - eb)
+        cb, ox, oy = rot(card(B, mB, L['pb']), BROT); eb = e(-.12, .3); xB = BX - 160 * (1 - eb)
         blend(fr, shB, xB - ox - pB + 6, BY - oy - pB + 14, eb)
         blend(fr, cb, xB - ox, BY - oy, eb)
-        ea = e(.25, .65); yA = AY + 60 * (1 - ea)
+        ea = e(-.05, .4); yA = AY + 60 * (1 - ea)
         blend(fr, shA, AX - pA + 8, yA - pA + 18, ea)
         blend(fr, card(A, mA, L['pa']), AX, yA, ea)
-        blend(fr, L['br'], AX + AW - L['br'].shape[1] + 18, yA - L['br'].shape[0] // 2 + 4, e(.5, .8))
-        # бегущая линия по дорожке
-        if t >= .3:
-            px = int(lane_l + (lane_r - lane_l) * min(1, t / D))
-            cv2.line(fr, (px, ph_y0), (px, ph_y1), (52, 130, 255), 4, cv2.LINE_AA)
-            cv2.fillPoly(fr, [np.array([[px - 10, ph_y0 - 12], [px + 10, ph_y0 - 12], [px, ph_y0 + 2]])], (52, 130, 255), cv2.LINE_AA)
         enc.stdin.write(fr.tobytes())
     enc.stdin.close(); enc.wait()
     # звук готового ролика
