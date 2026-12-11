@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0218-021B}
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Caveat';font-weight:400 700;src:url(fonts/caveat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Caveat';font-weight:400 700;src:url(fonts/caveat-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0218-021B}
+@font-face{font-family:'Caveat';font-weight:400 700;src:url(fonts/caveat-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--ink:#0F2D1F;--sage:#A3BF6F;--acc:#FF8234;--cream:#FAE6D8;--paper:#FDF5EA}
+html,body{margin:0;background:#333}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Montserrat',sans-serif;color:var(--ink);background:var(--paper)}
+.abs{position:absolute}
+.blob{position:absolute;border-radius:58% 42% 55% 45% / 47% 58% 42% 53%}
+.kick{display:inline-flex;align-items:center;gap:14px;padding:16px 30px;border-radius:999px;border:3px solid var(--ink);font-weight:800;font-size:30px;letter-spacing:.1em;text-transform:uppercase}
+.kick .ru{font-weight:600;letter-spacing:.06em;opacity:.65}
+h1{margin:0;font-weight:800;font-size:104px;letter-spacing:-.035em;line-height:1}
+h1 em{font-style:normal;color:var(--acc)}
+.h1ru{font-weight:600;font-size:50px;letter-spacing:-.01em;opacity:.62;margin-top:14px}
+.cards{position:absolute;left:96px;right:96px;display:flex;flex-direction:column;gap:18px}
+.card{background:#fff;border-radius:40px;box-shadow:0 22px 50px rgba(15,45,31,.12);display:flex;gap:32px;align-items:center;padding:24px 36px;box-sizing:border-box}
+.card .ic{width:112px;height:112px;border-radius:30px;display:grid;place-items:center;flex:none}
+.card .t{font-weight:800;font-size:42px;letter-spacing:-.02em;line-height:1.08}
+.card .tru{font-weight:600;font-size:30px;opacity:.6;margin-top:2px}
+.card .p{font-weight:800;font-size:56px;letter-spacing:-.03em;color:var(--acc);line-height:1.05;margin-top:8px;white-space:nowrap}
+.card .p small{font-size:38px;color:var(--ink);font-weight:700;letter-spacing:-.01em}
+.card .pru{font-weight:700;font-size:30px;color:#C45A1C;margin-top:4px;white-space:nowrap}
+.step{position:absolute;left:96px;right:96px;display:flex;gap:36px;align-items:center}
+.num{width:150px;height:150px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative}
+.num b{position:absolute;top:-8px;right:-8px;width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:30px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(255,130,52,.35)}
+.step .t{font-weight:800;font-size:56px;letter-spacing:-.025em;line-height:1.05}
+.step .ru{font-weight:600;font-size:38px;opacity:.6;margin-top:10px}
+.cta{position:absolute;left:96px;right:96px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cta .ro{font-weight:800;font-size:50px;letter-spacing:-.02em}
+.cta .ru{font-weight:600;font-size:36px;opacity:.62;margin-top:8px}
+.scr{font-family:'Caveat',cursive;font-weight:700}
+</style></head><body>
+<div id="st"></div>
+<script src="icons.js"></script>
+<script>
+const S = new URLSearchParams(location.search).get('s') || 'preturi';
+const st = document.getElementById('st'); const add = h => st.insertAdjacentHTML('beforeend', h);
+// безопасная зона сторис: сверху 250 px (полоски, профиль), снизу 250 px (поле ответа)
+const blobs = () => {
+  add(`<div class="blob" style="width:620px;height:540px;top:-300px;right:-260px;background:var(--sage);transform:rotate(18deg)"></div>`);
+  add(`<div class="blob" style="width:480px;height:420px;bottom:-250px;left:-220px;background:var(--acc);transform:rotate(-12deg)"></div>`);
+};
+const thread = (y0) => add(`<svg class="abs" style="left:0;top:0" width="1080" height="1920"><path d="M-20 ${y0} C 220 ${y0 - 40}, 420 ${y0 + 34}, 620 ${y0 - 6} S 940 ${y0 - 30}, 1100 ${y0 - 70}" fill="none" stroke="#A3BF6F" stroke-width="12" stroke-linecap="round"/></svg>`);
+const cta = (y) => add(`<div class="cta" style="top:${y}px"><div class="ro">Scrieți-ne în Direct</div><div class="ru">Напишите нам в Директ</div><div style="margin-top:22px;width:92px;height:92px;border-radius:50%;background:var(--ink);display:grid;place-items:center">${I('arrow-down', 52, 2.6, '#FDF5EA')}</div></div>`);
+const head = (ro, ru, top = 300) => add(`<div class="abs" style="left:96px;top:${top}px"><span class="kick">${ro} <span class="ru">· ${ru}</span></span></div>`);
+
+if (S === 'preturi') {
+  blobs(); head('Prețuri', 'Цены');
+  add(`<div class="abs" style="left:96px;top:384px"><h1>Cât <em>costă?</em></h1><div class="h1ru">Сколько стоит?</div></div>`);
+  const cards = [
+    ['clapperboard', '#A3BF6F', 'Montaj video', 'Монтаж видео', `de la 300 lei <small>/ clip</small>`, 'от 300 лей за клип'],
+    ['package', '#FAE6D8', 'Pachet de probă', 'Пробный пакет', `de la 5 clipuri`, 'от 5 роликов'],
+    ['wand-sparkles', '#FFD9C2', 'Configurare montaj cu AI', 'Настройка ИИ-монтажа', `de la 5 000 lei`, 'от 5 000 лей'],
+  ];
+  add(`<div class="cards" style="top:600px">${cards.map(([ic, bg, t, tru, p, pru]) => `<div class="card"><div class="ic" style="background:${bg}">${I(ic, 60, 2.2, '#0F2D1F')}</div><div><div class="t">${t}</div><div class="tru">${tru}</div><div class="p">${p}</div><div class="pru">${pru}</div></div></div>`).join('')}</div>`);
+  thread(1790);
+  cta(1400);
+}
+if (S === 'cum') {
+  blobs(); head('Cum lucrez', 'Как я работаю');
+  add(`<div class="abs" style="left:96px;top:420px"><h1>3 pași <em>simpli</em></h1><div class="h1ru">3 простых шага</div></div>`);
+  const steps = [
+    ['upload', '#A3BF6F', 'Trimiteți filmările', 'Отправьте съёмку'],
+    ['clock', '#FAE6D8', 'Primiți clipul<br>în 24 de ore', 'Получите клип за 24 часа'],
+    ['send', '#FFD9C2', 'Publicați', 'Публикуйте'],
+  ];
+  // нить между шагами — пунктир вниз
+  add(`<svg class="abs" style="left:0;top:0" width="1080" height="1920"><path d="M171 800 C 150 900, 196 960, 171 1060 S 150 1230, 171 1330" fill="none" stroke="#0F2D1F" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 18" opacity=".55"/></svg>`);
+  steps.forEach(([ic, bg, t, ru], i) => add(`<div class="step" style="top:${700 + i * 270}px"><div class="num" style="background:${bg}">${I(ic, 72, 2.2, '#0F2D1F')}<b>${i + 1}</b></div><div><div class="t">${t}</div><div class="ru">${ru}</div></div></div>`));
+  thread(1790);
+  cta(1430);
+}
+if (S === 'exemple') {
+  // последняя сторис актуального «Exemple»: после роликов «до/после» — что можем сделать и куда писать
+  blobs(); head('Exemple', 'Примеры');
+  add(`<div class="abs" style="left:96px;top:420px"><h1>Vreți un video<br><em>la fel?</em></h1><div class="h1ru">Хотите такое же видео?</div></div>`);
+  const steps = [
+    ['clapperboard', '#A3BF6F', 'Montaj din filmările<br>voastre', 'Монтаж из вашей съёмки'],
+    ['wand-sparkles', '#FFD9C2', 'Animație, fără să<br>apăreți în cadru', 'Анимация — без съёмки в кадре'],
+  ];
+  steps.forEach(([ic, bg, t, ru], i) => add(`<div class="step" style="top:${790 + i * 270}px"><div class="num" style="background:${bg}">${I(ic, 72, 2.2, '#0F2D1F')}</div><div><div class="t">${t}</div><div class="ru">${ru}</div></div></div>`));
+  thread(1790);
+  cta(1400);
+}
+if (S.startsWith('cover')) {
+  // обложка актуального: сплошной фон + круг со значком в центре (Instagram берёт круг из середины)
+  const ic = { 'cover-preturi': 'tag', 'cover-exemple': 'circle-play', 'cover-cum': 'list-checks' }[S];
+  st.style.background = 'var(--ink)';
+  add(`<div class="abs" style="left:190px;top:610px;width:700px;height:700px;border-radius:50%;background:#16402C"></div>`);
+  add(`<div class="abs" style="left:240px;top:660px;width:600px;height:600px;border-radius:50%;background:var(--paper);display:grid;place-items:center">${I(ic, 300, 1.8, '#0F2D1F')}</div>`);
+  add(`<div class="abs" style="left:690px;top:690px;width:120px;height:120px;border-radius:50%;background:var(--acc)"></div>`);
+}
+document.fonts.ready.then(() => setTimeout(() => document.body.dataset.ready = 1, 150));
+</script></body></html>

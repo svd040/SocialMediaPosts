@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0218-021B}
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+html,body{margin:0;background:transparent}
+.badge{display:inline-flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;font-family:Montserrat}
+.top{padding:14px 30px;border-radius:999px;font-weight:800;font-size:34px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.top i{font-style:normal;font-weight:600;opacity:.8;letter-spacing:.05em}
+.sub{padding:8px 20px;border-radius:999px;background:rgba(253,245,234,.94);color:#0F2D1F;font-weight:700;font-size:26px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.sub i{font-style:normal;font-weight:600;opacity:.65}
+.handle{width:104px;height:104px;border-radius:50%;background:#FF8234;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.35);border:5px solid #FDF5EA;box-sizing:border-box;margin:14px}
+</style></head><body><div id="o"></div><script src="icons.js"></script><script>
+const q=new URLSearchParams(location.search), k=q.get('k');
+const o=document.getElementById('o');
+const B={before:['#0F2D1F','#FDF5EA','Înainte','до'],after:['#FF8234','#FFFFFF','După','после']};
+if(k==='handle'){o.innerHTML=`<div class="handle"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6"/><path d="M15 6l5 6-5 6"/></svg></div>`;}
+else{const [bg,fg,ro,ru]=B[q.get('side')];o.innerHTML=`<div class="badge"><div class="top" style="background:${bg};color:${fg}">${ro} <i>· ${ru}</i></div><div class="sub">${q.get('sro')} <i>· ${q.get('sru')}</i></div></div>`;}
+document.fonts.ready.then(()=>setTimeout(()=>document.body.dataset.ready=1,100));
+</script></body></html>

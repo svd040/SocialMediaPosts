@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0218-021B}
+html,body{margin:0}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#EDE6DA;font-family:Montserrat}
+.blob{position:absolute;border-radius:58% 42% 55% 45% / 47% 58% 42% 53%}
+.bub{position:absolute;left:110px;width:860px;top:850px;height:220px;background:#fff;border-radius:44px 44px 44px 12px;box-shadow:0 22px 50px rgba(15,45,31,.14);display:flex;align-items:center;gap:30px;padding:0 44px;box-sizing:border-box}
+.pl{width:120px;height:120px;border-radius:50%;background:#FF8234;display:grid;place-items:center;flex:none}
+.wave{flex:1;height:120px;display:flex;align-items:center;gap:7px}
+.wave i{display:block;flex:1;border-radius:6px;background:#CFC6B8}
+.wave i.on{background:#0F2D1F}
+.tm{font-weight:700;font-size:38px;color:#0F2D1F;width:96px;text-align:right}
+.meta{position:absolute;left:140px;top:1094px;font-weight:600;font-size:30px;color:#6E7A71}
+.dot{position:absolute;width:26px;height:26px;border-radius:50%;background:#A3BF6F;left:144px;top:1100px}
+</style></head><body><div id="st">
+<div class="blob" style="width:620px;height:540px;top:-300px;right:-260px;background:#A3BF6F;opacity:.6;transform:rotate(18deg)"></div>
+<div class="blob" style="width:480px;height:420px;bottom:-250px;left:-220px;background:#FF8234;opacity:.7;transform:rotate(-12deg)"></div>
+<div class="bub"><div class="pl"><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></div><div class="wave" id="w"></div><div class="tm" id="tm">0:00</div></div>
+<div class="meta">🎤</div>
+</div><script>
+const E={"env": [0.884, 0.731, 0.708, 0.394, 0.83, 0.561, 0.689, 0.778, 0.87, 0.849, 0.883, 0.824, 0.845, 0.557, 0.581, 0.945, 0.762, 0.572, 0.44, 0.686, 0.945, 0.574, 0.924, 0.687, 0.141, 0.829, 0.802, 0.786, 0.707, 0.68, 0.778, 0.766, 0.625, 0.684, 0.803, 0.388, 0.675, 0.734, 0.158, 1.0, 0.963, 0.467, 0.815, 0.667], "dur": 18.834375};
+const w=document.getElementById('w'); w.innerHTML=E.env.map(h=>`<i style="height:${Math.round(h*110)}px"></i>`).join('');
+const bars=[...w.children];
+window.upd=t=>{const p=t/E.dur; bars.forEach((b,i)=>b.classList.toggle('on',(i+0.5)/bars.length<=p)); const s=Math.floor(t); document.getElementById('tm').textContent='0:'+String(s).padStart(2,'0');};
+upd(0);
+document.querySelector('.meta').remove();
+document.fonts.ready.then(()=>setTimeout(()=>document.body.dataset.ready=1,100));
+</script></body></html>
