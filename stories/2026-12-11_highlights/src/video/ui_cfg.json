@@ -1,0 +1,283 @@
+{
+ "ras": {
+  "cro": "Video cu medicul? Nimeni nu-l privește.",
+  "cru": "Видео с врачом? Его никто не смотрит.",
+  "rro": "Faceți din el un video animat",
+  "rru": "Сделайте из него анимацию",
+  "chips": [
+   "animație",
+   "subtitre",
+   "sunet"
+  ],
+  "dur": 8.5,
+  "tracks": [
+   [
+    "V3",
+    [
+     [
+      0,
+      1.6,
+      "Rasul bebelușului"
+     ],
+     [
+      2.0,
+      4.8,
+      "îngroșare"
+     ],
+     [
+      5.6,
+      7.0,
+      "Nu e adevărat"
+     ],
+     [
+      7.1,
+      8.4,
+      "Părul"
+     ]
+    ]
+   ],
+   [
+    "V2",
+    [
+     [
+      0,
+      2.0,
+      "mașinuța"
+     ],
+     [
+      2.0,
+      5.5,
+      "visul cu păr"
+     ],
+     [
+      5.6,
+      7.0,
+      "X roșu"
+     ],
+     [
+      7.1,
+      8.5,
+      "bebe"
+     ]
+    ]
+   ],
+   [
+    "A1",
+    [
+     [
+      0,
+      8.5,
+      "voce + sunete"
+     ]
+    ]
+   ]
+  ]
+ },
+ "cercei": {
+  "cro": "Medicul doar vorbește. Cine se uită?",
+  "cru": "Врач просто говорит. Кто это смотрит?",
+  "rro": "Faceți din el un video animat",
+  "rru": "Сделайте из него анимацию",
+  "chips": [
+   "animație",
+   "subtitre",
+   "sunet"
+  ],
+  "dur": 9.37,
+  "tracks": [
+   [
+    "V3",
+    [
+     [
+      0,
+      2.8,
+      "Când să pun cercei?"
+     ],
+     [
+      2.8,
+      4.6,
+      "Părerile"
+     ],
+     [
+      4.6,
+      7.6,
+      "2 lucruri"
+     ],
+     [
+      7.6,
+      9.3,
+      "Urechea"
+     ]
+    ]
+   ],
+   [
+    "V2",
+    [
+     [
+      0,
+      1.2,
+      "cutia"
+     ],
+     [
+      1.2,
+      2.8,
+      "pistolul"
+     ],
+     [
+      2.8,
+      4.6,
+      "✓ / ✗"
+     ],
+     [
+      4.6,
+      7.6,
+      "1 · 2"
+     ],
+     [
+      7.6,
+      9.37,
+      "lupa"
+     ]
+    ]
+   ],
+   [
+    "A1",
+    [
+     [
+      0,
+      9.37,
+      "voce + sunete"
+     ]
+    ]
+   ]
+  ]
+ },
+ "mona": {
+  "cro": "Am doar o idee și câteva poze.",
+  "cru": "У меня только идея и пара фото.",
+  "rro": "Faceți din ele o poveste video",
+  "rru": "Сделайте из них видео-историю",
+  "chips": [
+   "schiță",
+   "montaj",
+   "sunet"
+  ],
+  "dur": 9.6,
+  "tracks": [
+   [
+    "V3",
+    [
+     [
+      0,
+      1.3,
+      "perete gol"
+     ],
+     [
+      1.3,
+      3.7,
+      "4 cârlige"
+     ],
+     [
+      3.7,
+      6.6,
+      "Mona Lisa"
+     ],
+     [
+      6.6,
+      9.6,
+      "ÎNCHIS"
+     ]
+    ]
+   ],
+   [
+    "V2",
+    [
+     [
+      0,
+      9.6,
+      "tabla cu indicii · fotografii · fire roșii"
+     ]
+    ]
+   ],
+   [
+    "A1",
+    [
+     [
+      0,
+      9.3,
+      "voce + sunete"
+     ]
+    ]
+   ]
+  ]
+ },
+ "demo": {
+  "cro": "Nu vreau să apar în cadru.",
+  "cru": "Не хочу появляться в кадре.",
+  "rro": "Faceți un video fără mine",
+  "rru": "Сделайте видео без меня",
+  "chips": [
+   "animație",
+   "voce",
+   "sunet"
+  ],
+  "dur": 7.93,
+  "tracks": [
+   [
+    "V3",
+    [
+     [
+      0,
+      1.7,
+      "Nu vrei să apari?"
+     ],
+     [
+      1.7,
+      2.7,
+      "Nu-i nevoie!"
+     ],
+     [
+      2.7,
+      5.7,
+      "poze · video"
+     ],
+     [
+      5.8,
+      7.9,
+      "un video"
+     ]
+    ]
+   ],
+   [
+    "V2",
+    [
+     [
+      0,
+      2.7,
+      "telefonul"
+     ],
+     [
+      2.7,
+      6.7,
+      "materiale"
+     ],
+     [
+      6.7,
+      7.93,
+      "reel"
+     ]
+    ]
+   ],
+   [
+    "A1",
+    [
+     [
+      0,
+      7.93,
+      "voce + sunete"
+     ]
+    ]
+   ]
+  ]
+ }
+}

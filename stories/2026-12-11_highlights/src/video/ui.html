@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0218-021B}
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/montserrat-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+html,body{margin:0;background:transparent}
+body{width:1080px;height:1920px;position:relative;font-family:Montserrat;color:#F3EDE2}
+.abs{position:absolute}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 70% 45%,#1C4A33 0%,#0E2A1D 55%,#081A12 100%);overflow:hidden}
+.streak{position:absolute;width:2200px;height:110px;left:-560px;transform-origin:center;background:linear-gradient(90deg,rgba(163,191,111,0),rgba(163,191,111,.14) 45%,rgba(255,255,255,.22) 50%,rgba(163,191,111,.12) 55%,rgba(163,191,111,0));filter:blur(14px)}
+.fold{position:absolute;top:0;bottom:0;width:180px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.22),rgba(255,255,255,.03),rgba(0,0,0,0))}
+.card{background:rgba(14,30,22,.78);border:2px solid rgba(255,255,255,.13);border-radius:28px;box-shadow:0 18px 40px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+#comment{left:70px;top:252px;width:940px;height:116px;display:flex;gap:22px;align-items:center;padding:0 30px;box-sizing:border-box}
+.av{width:68px;height:68px;border-radius:50%;background:#3B5446;display:grid;place-items:center;flex:none}
+.who{font-size:24px;font-weight:700;opacity:.75}.who i{font-style:normal;font-weight:500;opacity:.7}
+.ctx{font-size:32px;font-weight:700;letter-spacing:-.01em;margin-top:4px;white-space:nowrap}
+.cru{font-size:24px;font-weight:500;opacity:.6;margin-top:2px;white-space:nowrap}
+.heart{margin-left:auto;opacity:.7;flex:none}
+#job{left:70px;top:380px;width:940px;height:178px;padding:18px 28px;box-sizing:border-box}
+.jh{display:flex;align-items:center;gap:12px;font-weight:800;font-size:24px;letter-spacing:.12em;text-transform:uppercase}
+.jh img{height:34px}.jh .r{margin-left:auto;font-weight:600;letter-spacing:.02em;text-transform:none;opacity:.6;font-size:24px}
+.req{position:absolute;right:28px;top:52px;background:rgba(255,255,255,.08);border-radius:18px;padding:8px 18px;text-align:right}
+.req b{display:block;font-size:26px;font-weight:600}.req i{display:block;font-style:normal;font-size:20px;opacity:.6}
+.done{position:absolute;left:28px;top:132px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:24px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:10px;background:rgba(163,191,111,.16);border:2px solid rgba(163,191,111,.55);color:#CFE6A8;font-weight:700;font-size:24px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;font-weight:800;font-size:26px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.pill i{font-style:normal;font-weight:600;opacity:.8;letter-spacing:.04em}
+.brand{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:18px;background:#FDF5EA;color:#0F2D1F;font-weight:800;font-size:28px;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.brand img{height:34px}
+#tl{left:60px;top:1480px;width:960px;height:172px;padding:12px 18px 14px;box-sizing:border-box}
+.ruler{position:relative;height:24px;margin-left:66px;font-size:17px;font-weight:600;opacity:.55}
+.ruler span{position:absolute;transform:translateX(-50%)}
+.track{position:relative;height:34px;margin-top:6px;display:flex;align-items:center}
+.track .lb{width:56px;font-size:18px;font-weight:700;opacity:.6}
+.lane{position:absolute;left:66px;right:0;top:3px;bottom:3px}
+.clip{position:absolute;top:0;bottom:0;border-radius:7px;font-size:17px;font-weight:700;padding:0 8px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;color:#0F2D1F}
+</style></head><body>
+<div id="bg"></div>
+<div id="comment" class="abs card"></div>
+<div id="job" class="abs card"></div>
+<div id="tl" class="abs card"></div>
+<div id="pb" class="abs" style="left:0;top:1700px"></div><div id="pa" class="abs" style="left:300px;top:1700px"></div><div id="br" class="abs" style="left:620px;top:1700px"></div>
+<div id="chips" class="abs" style="left:0;top:1800px;display:flex;gap:10px"></div>
+<script src="icons.js"></script>
+<script>
+const C = __CFG__;
+// фон: диагональные блики, как на образце
+const bg = document.getElementById('bg');
+[[-24, 380, 1], [-24, 1180, .7], [-24, 1700, .5]].forEach(([r, y, o]) => bg.insertAdjacentHTML('beforeend', `<div class="streak" style="top:${y}px;transform:rotate(${r}deg);opacity:${o}"></div>`));
+[140, 430, 760, 990].forEach(x => bg.insertAdjacentHTML('beforeend', `<div class="fold" style="left:${x}px"></div>`));
+document.getElementById('comment').innerHTML = `<div class="av">${I('user', 40, 2, '#CFD8D2')}</div><div><div class="who">client <i>· acum 2 h</i></div><div class="ctx">${C.cro}</div><div class="cru">${C.cru}</div></div><div class="heart">${I('heart', 34, 2, '#F3EDE2')}</div>`;
+document.getElementById('job').innerHTML = `<div class="jh"><img src="mark-color.png">Hai Facem · montaj<span class="r">24 h</span></div><div class="req"><b>${C.rro}</b><i>${C.rru}</i></div><div class="done" id="doneTxt">${I('check', 26, 3, '#FF8234')} Gata · Готово</div>`;
+// дорожка
+const D = C.dur, TW = 960 - 36 - 66;
+let tl = `<div class="ruler">${Array.from({ length: Math.floor(D) + 1 }, (_, s) => `<span style="left:${s / D * 100}%">00:0${s}</span>`).join('')}</div>`;
+const col = { V3: '#9FC2E8', V2: '#A3BF6F', A1: '#FF9B5E' };
+C.tracks.forEach(([name, clips]) => { tl += `<div class="track"><div class="lb">${name}</div><div class="lane">${clips.map(([a, b, l]) => `<div class="clip" style="left:${a / D * 100}%;width:calc(${(b - a) / D * 100}% - 4px);background:${col[name]}">${l}</div>`).join('')}</div></div>`; });
+document.getElementById('tl').innerHTML = tl;
+document.getElementById('pb').innerHTML = `<span class="pill" style="background:#0F2D1F;color:#FDF5EA;border:2px solid rgba(255,255,255,.25)">Înainte <i>· до</i></span>`;
+document.getElementById('pa').innerHTML = `<span class="pill" style="background:#FF8234;color:#fff">După <i>· после</i></span>`;
+document.getElementById('br').innerHTML = `<span class="brand"><img src="mark-color.png">Hai Facem</span>`;
+document.getElementById('chips').innerHTML = C.chips.map((c, i) => `<span class="chip" id="chip${i}">${c} ✓</span>`).join('');
+document.fonts.ready.then(() => setTimeout(() => document.body.dataset.ready = 1, 150));
+</script></body></html>
