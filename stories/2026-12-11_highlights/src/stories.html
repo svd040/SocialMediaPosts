@@ -89,10 +89,15 @@ if (S === 'exemple') {
 }
 if (S.startsWith('cover')) {
   // обложка актуального: сплошной фон + круг со значком в центре (Instagram берёт круг из середины)
-  const ic = { 'cover-preturi': 'tag', 'cover-exemple': 'circle-play', 'cover-cum': 'list-checks' }[S];
+  const ic = { 'cover-preturi': 'tag', 'cover-exemple': 'circle-play', 'cover-cum': 'list-checks',
+    'cover-portofoliu': 'briefcase', 'cover-colaborari': 'handshake', 'cover-servicii-b': 'rocket' }[S];
   st.style.background = 'var(--ink)';
   add(`<div class="abs" style="left:190px;top:610px;width:700px;height:700px;border-radius:50%;background:#16402C"></div>`);
-  add(`<div class="abs" style="left:240px;top:660px;width:600px;height:600px;border-radius:50%;background:var(--paper);display:grid;place-items:center">${I(ic, 300, 1.8, '#0F2D1F')}</div>`);
+  // «Servicii»: два направления — таргет и видео — двумя значками рядом
+  const inner = S === 'cover-servicii'
+    ? `<div style="display:flex;align-items:center;gap:18px">${I('target', 215, 2, '#0F2D1F')}${I('clapperboard', 215, 2, '#0F2D1F')}</div>`
+    : I(ic, 300, 1.8, '#0F2D1F');
+  add(`<div class="abs" style="left:240px;top:660px;width:600px;height:600px;border-radius:50%;background:var(--paper);display:grid;place-items:center">${inner}</div>`);
   add(`<div class="abs" style="left:690px;top:690px;width:120px;height:120px;border-radius:50%;background:var(--acc)"></div>`);
 }
 document.fonts.ready.then(() => setTimeout(() => document.body.dataset.ready = 1, 150));
